@@ -17,7 +17,7 @@ ultima_revisao: 2026-12-18
 | Web (desktop) | Expo para web, mesmo projeto | a confirmar | laudos, proposta, pacote técnico e administração |
 | API | Python (FastAPI) | a confirmar | |
 | Banco/armazenamento | Supabase (PostgreSQL + Storage) | a confirmar | isolamento por `tenant_id` (RLS); tabela curada da 1ª família de motor (curado / lacuna) |
-| IA/áudio | a confirmar | | testar com 20–30 áudios reais antes de construir o ranking |
+| IA/áudio (motor de hipóteses) | Híbrido: regras sobre a base curada + LLM multimodal com áudio (provedor e modelo a confirmar) | a confirmar | a base filtra os candidatos pelo contexto e categoria; o LLM só ordena e explica, sem criar hipótese fora da base; testar com 20–30 áudios reais antes de construir o ranking |
 | Pagamentos | Asaas (candidato; alternativas Stripe, Pagar.me) | | fallback manual no piloto |
 | Autenticação | Supabase Auth, e-mail e senha | | SSO na fase B2C |
 | Infra/CI | a confirmar | | |

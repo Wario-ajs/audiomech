@@ -27,3 +27,5 @@ Registre aqui **toda edição do SOURCE feita pela IA** durante o planejamento. 
 | 2026-12-18 | `SOURCE/04-qualidade/definicao-de-pronto.md` | pré-preenchido | startup · ficha §F, I | a revisar |
 | 2026-12-18 | `SOURCE/07-operacao/roadmap-e-releases.md` | pré-preenchido | startup · ficha §D, H | a revisar |
 | 2026-12-18 | `SOURCE/` stack, arquitetura, multi-tenancy, autenticação, LGPD, contexto-master, ADR-001 | stack trocada para Expo + FastAPI + Supabase | pedido do usuário | Usuário (decisão) |
+| 2026-12-18 | `SOURCE/02-tecnico/stack.md` | motor de hipóteses: híbrido (regras + LLM multimodal); provedor a confirmar | pedido do usuário | Usuário (decisão) |
+| 2026-12-18 | `SOURCE/02-tecnico/arquitetura.md`, `SOURCE/06-decisoes/ADR-002-motor-de-hipoteses.md` | motor de hipóteses híbrido registrado | pedido do usuário | Usuário (decisão) |

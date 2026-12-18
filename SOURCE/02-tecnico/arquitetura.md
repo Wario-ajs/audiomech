@@ -23,7 +23,7 @@ flowchart LR
     W[Web no desktop - Expo] --> A
     A --> B[(Supabase PostgreSQL + base curada)]
     A --> S[(Supabase Storage)]
-    A --> E[Motor de hipóteses - a definir]
+    A --> E[Motor de hipóteses: regras + LLM multimodal]
 ```
 
 ## Componentes
@@ -32,7 +32,7 @@ flowchart LR
 | App mobile | Captura guiada, checklist, OBD2, fila offline | Expo (React Native) |
 | Web | Laudos, proposta, pacote técnico, administração | Expo para web |
 | API | Contexto, triagem, checklist, proposta | FastAPI |
-| Motor de hipóteses | Ranquear a partir de áudio e contexto | a confirmar |
+| Motor de hipóteses | Filtrar candidatas pela base curada; ordenar e explicar pelo áudio, sem sair da base | Regras na API + LLM multimodal (provedor a confirmar) |
 | Dados | Banco, login e áudio | Supabase |
 
 ## Integrações e conectores (APIs, ERPs, MCPs)
@@ -48,4 +48,4 @@ flowchart LR
 Veja `modelo-de-dados.md`.
 
 ## Decisões relevantes
-Veja `06-decisoes/` — ex.: `ADR-001`.
+Veja `06-decisoes/` — `ADR-001` (stack), `ADR-002` (motor de hipóteses).
