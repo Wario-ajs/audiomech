@@ -35,3 +35,10 @@ ultima_revisao: AAAA-MM-DD
 
 ## Idioma
 - Documentos e comentários: <pt-BR>; nomes de código: <inglês/português>.
+
+## Identidade visual (aprovada em 2026-12-18)
+- Estilo "oficina técnica": tema escuro, alto contraste, destaque âmbar `#ffb020`, botões grandes (mínimo 48 px).
+- Ícones isométricos em 3D para os sistemas do carro (motor, correias, freio, câmbio, escapamento, suspensão, rodas, não tenho certeza).
+- Detalhes: fundo em grade, cartões com profundidade, onda sonora, progresso com brilho e rótulos em fonte monoespaçada.
+- Logotipo provisório: onda sonora em quadrado âmbar.
+- Referência: `ARTEFATO/_rascunhos/prototipo-fatia1.html`.

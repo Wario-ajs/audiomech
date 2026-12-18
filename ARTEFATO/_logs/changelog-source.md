@@ -31,3 +31,5 @@ Registre aqui **toda edição do SOURCE feita pela IA** durante o planejamento. 
 | 2026-12-18 | `SOURCE/02-tecnico/arquitetura.md`, `SOURCE/06-decisoes/ADR-002-motor-de-hipoteses.md` | motor de hipóteses híbrido registrado | pedido do usuário | Usuário (decisão) |
 | 2026-12-18 | `SOURCE/00-produto/requisitos.md` | RF-01, RF-03 e RF-06 ajustados; RF-09 (resultado da confirmação) criado | pedido do usuário | Usuário (decisão) |
 | 2026-12-18 | `SOURCE/00-produto/personas-e-jornadas.md` | jornada alinhada ao RF-03 (sem probabilidades) | pedido do usuário | Usuário (decisão) |
+| 2026-12-18 | `SOURCE/00-produto/requisitos.md`, `personas-e-jornadas.md` | fluxo de interface aprovado: RF-10 a RF-15, navegação e jornada | pedido do usuário | Usuário (aprovação) |
+| 2026-12-18 | `SOURCE/00-produto/requisitos.md`, `02-tecnico/stack.md`, `02-tecnico/convencoes.md` | protótipo visual aprovado: cor e prévia do veículo, bibliotecas de interface, identidade visual | pedido do usuário | Usuário (aprovação) |

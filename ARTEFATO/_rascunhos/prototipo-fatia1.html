@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AudioMech · protótipo de interface</title>
+<style>
+:root{--bg:#111417;--cx:#1b2025;--ln:#333b43;--tx:#f1f3f5;--dim:#a4adb6;--ac:#ffb020;--ok:#4ccf8a;--er:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:#07080a;color:var(--tx);font:16px/1.45 system-ui,sans-serif;display:flex;justify-content:center;padding:12px}
+#fone{position:relative;width:400px;max-width:100%;height:min(820px,calc(100vh - 24px));background:var(--bg);border:1px solid var(--ln);border-radius:28px;display:flex;flex-direction:column;overflow:hidden}
+header{padding:14px 20px 6px;display:flex;gap:10px;align-items:center}h1{font-size:21px;margin:0}h2{font-size:15px;color:var(--dim);margin:18px 0 6px}small,.dim{color:var(--dim)}
+main{flex:1;overflow:auto;padding:4px 20px 90px}
+label{display:block;margin:10px 0 4px;color:var(--dim);font-size:14px}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:48px;background:var(--cx);border:1px solid var(--ln);border-radius:10px;color:var(--tx);padding:10px;font:inherit}
+button{min-height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--cx);color:var(--tx);font:600 15px system-ui;cursor:pointer;padding:0 14px}
+button.p{background:var(--ac);border-color:var(--ac);color:#181100}button.w{width:100%;margin-top:10px}
+button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:3px solid #6fb6ff}
+button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
+.card{background:var(--cx);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:8px 0;display:block;width:100%;text-align:left;font-weight:400}
+.tag{float:right;font-size:12px;color:var(--ac)}.aviso{border-left:4px solid var(--ac);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.bar{height:10px;background:var(--ln);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.ck{display:flex;gap:12px;align-items:center;min-height:46px;color:var(--tx);font-size:15px}.ck input{width:24px;height:24px;flex:none}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.kpi b{font-size:26px;display:block}
+#fab{position:absolute;right:18px;bottom:88px;border-radius:30px}
+footer{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ln);background:var(--cx);padding:6px 4px 12px}
+footer button{border:0;background:none;font-size:12px;color:var(--dim);padding:0}footer button[aria-current]{color:var(--ac)}
+footer .mais{background:var(--ac);color:#181100;font-size:30px;width:56px;height:56px;border-radius:50%;justify-self:center}
+
+:root{--bg:#0a0d10;--cx:#141a20;--ln:#26313b;--ac:#ffb020;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+body{background:radial-gradient(circle at 50% 0,#1c2630,#050607 70%);min-height:100vh}
+#fone{box-shadow:0 30px 80px #000c,0 0 0 6px #15191d;background:var(--bg) linear-gradient(#ffffff06 1px,transparent 1px) 0 0/24px 24px}
+#fone>header{background:linear-gradient(180deg,#ffb02022,transparent);padding-top:18px}
+h2{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.14em}h2::before{content:"▍";color:var(--ac)}
+.card{background:linear-gradient(160deg,#1a222a,#11161b);border-color:var(--ln);box-shadow:inset 0 1px #ffffff0d,0 6px 16px #0006;border-radius:16px}
+button.card:hover{border-color:#ffb02088}
+button.p{background:linear-gradient(180deg,#ffc34d,#f59e0b);box-shadow:0 4px 18px #ffb02055}
+.tag{font:700 11px var(--mono);border:1px solid currentColor;border-radius:20px;padding:2px 8px;text-transform:uppercase}
+.t-confirmada{color:var(--ok)}.t-crítico,.t-descartada{color:var(--er)}.t-leve{color:#6fc3ff}
+.ic{display:flex;gap:12px;align-items:center;min-width:0}.ic>svg{flex:none;width:44px;height:44px;padding:9px;border-radius:12px;background:#ffb02014;border:1px solid #ffb02040;color:var(--ac)}
+.kpi b{font:700 32px var(--mono);color:var(--ac)}
+.bar{height:6px;margin-top:10px}.bar i{background:linear-gradient(90deg,#f59e0b,#ffd27a);box-shadow:0 0 10px #ffb020}
+.onda{display:flex;align-items:center;gap:3px;height:70px;margin:8px 0}.onda i{flex:1;background:var(--ac);border-radius:3px;opacity:.85;animation:on 1s ease-in-out infinite alternate}
+@keyframes on{to{transform:scaleY(.25)}}@media(prefers-reduced-motion:reduce){.onda i{animation:none}}
+footer{background:#10151acc;border-top-color:#ffb02030}footer button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px}
+footer svg{width:22px;height:22px}footer .mais{box-shadow:0 0 0 6px #ffb02022,0 0 24px #ffb02088}
+.logo{width:30px;height:30px;flex:none}
+.hero{background:radial-gradient(120% 90% at 100% 0,#ffb02030,transparent 60%),linear-gradient(160deg,#1a222a,#0f1418);border-color:#ffb02045}
+.hero h3{margin:4px 0;font-size:21px;line-height:1.25}.hero .onda{height:46px}
+.etapas{display:grid;grid-template-columns:repeat(5,1fr);text-align:center}.etapas div{display:flex;flex-direction:column;border-top:3px solid var(--ln);padding-top:6px;margin:0 2px}.etapas b{font:700 20px var(--mono)}.etapas small{font-size:11px}.etapas .on{border-color:var(--ac);color:var(--ac)}
+.linha{margin:6px 0}.linha>svg{width:36px;height:36px;padding:7px}
+.i3d{width:48px;height:48px;flex:none;border-radius:12px;background:radial-gradient(circle at 50% 30%,#2b3844,#10151a);border:1px solid #ffb02030;padding:3px}
+.mini{width:62px;height:46px;flex:none}.carrao{display:block;width:100%;height:170px}.palco{text-align:center;background:radial-gradient(ellipse at 50% 70%,#2a3743,#10151a 75%)}
+.sis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sis button{padding:6px 2px;display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:500;line-height:1.2}.sis .i3d{width:56px;height:56px;border:0;background:none}.sis button[aria-pressed=true]{background:#ffb0201f}
+.bola{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:1px solid #fff5}
+</style>
+</head>
+<body>
+<div id="fone"><header></header><main></main><div id="extra"></div><footer></footer></div>
+<script>
+const CLI=[{n:"Maria Exemplo",t:"PF",c:"(00) 90000-0000"},{n:"Frota Exemplo Ltda",t:"PJ",c:"contato@exemplo.com"}];
+const VEI=[{cli:0,marca:"Marca A",modelo:"Hatch Exemplo",ano:"2018",var:"1.0",placa:"AAA0A00",km:"82000",adap:"Correia trocada",cor:"Vermelho",tipo:"hatch"}];
+const ETAPA={testes:"Testes",bancada:"Bancada",final:"Diagnóstico final",aguardando:"Aguardando aprovação",manut:"Manutenção",arquivada:"Arquivada",recusada:"Não aprovada"};
+const ROT={ruido:["Ruído no motor",["audio"]],completa:["Ruído + leitura OBD2",["audio","obd"]]};
+const TESTE={audio:["Áudio e conferência",["Confirmar que o responsável concorda com o envio do áudio a um serviço de IA de terceiros","Abrir o capô e desligar rádio e ventilação","Gravar 10 s em marcha lenta (simulado)","Gravar acelerando até 2.500 RPM (simulado)","Ouvir a gravação e confirmar que o ruído aparece"]],
+ obd:["Relatório OBD2",["Conectar o adaptador à porta OBD2","Ligar a ignição e parear o Bluetooth","Ler os códigos (simulado)","Conferir o relatório lido"]]};
+const HIP=[["Folga de válvulas","Escutar a tampa de válvulas e medir a folga (valor a confirmar)","moderado"],["Tensor da correia de acessórios","Inspecionar correia, tensor e alinhamento","crítico"],["Corrente de comando","Escutar a partida a frio e inspecionar o tensor","leve"]];
+const novaT=(vid,rot,etapa,feito)=>({vid,rot,etapa,feito:feito||{},res:{},apr:{},manut:{}});
+const TRI=[novaT(0,"ruido","testes",{audio:2})];
+let ST={t:"home",i:0},d={},pilha=[];
+const $=q=>document.querySelector(q),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bt=(r,a,c="",x="")=>`<button class="${c}" data-a="${a}" ${x}>${r}</button>`;
+const campo=(k,r,tipo="text")=>`<label for="${k}">${r}</label><input id="${k}" type="${tipo}" data-f="${k}" value="${esc(d[k])}">`;
+const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={motor:svg('<path d="M4 10h3V7h8v3h3l2 3v5H8l-4-3zM9 7V4h4v3"/>'),correia:svg('<circle cx="7" cy="12" r="4"/><circle cx="18" cy="12" r="3"/><path d="M7 8l11 1M7 16l11-1"/>'),comando:svg('<circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>'),
+audio:svg('<path d="M3 12h3l3-7 5 14 3-10 2 3h3"/>'),obd:svg('<path d="M4 8h16l-2 9H6zM8 11v2M12 11v2M16 11v2"/>'),
+carro:svg('<path d="M3 16v-4l2-5h14l2 5v4zM3 12h18M7 16v3M17 16v3"/>'),home:svg('<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>'),lista:svg('<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>'),gente:svg('<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-8 12-8 12 0M16 5a3.5 3.5 0 010 7M18 15c2 1 3 2 3 5"/>')};
+
+const comIc=(i,h)=>`<div class="ic">${i}<div>${h}</div></div>`;
+const tag=x=>`<span class="tag t-${x}">${x}</span>`;
+const onda=`<div class="onda" aria-hidden="true">${Array.from({length:36},(_,n)=>`<i style="height:${20+Math.abs(Math.sin(n*1.7))*75}%;animation-delay:-${n%9/9}s"></i>`).join("")}</div>`;
+const LOGO='<svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#ffb020"/><path d="M4 15h4l3-8 5 16 3-11 2 3h5" fill="none" stroke="#181100" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+/* isométrico: um perfil (x,z) extrudado na profundidade y0..y1 */
+const tom=(c,k)=>"#"+[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16);return Math.round(k>0?v+(255-v)*k:v*(1+k)).toString(16).padStart(2,"0")}).join("");
+const iso=(x,y,z)=>`${((x-y)*.866).toFixed(1)},${((x+y)*.5-z).toFixed(1)}`;
+const poli=(pts,f)=>`<polygon points="${pts.join(" ")}" fill="${f}" stroke="${f}" stroke-width=".4" stroke-linejoin="round"/>`;
+function prisma(P,y0,y1,c){const area=P.reduce((s,[x,z],i)=>{const[a,b]=P[(i+1)%P.length];return s+x*b-a*z},0),g=area>0?1:-1;
+ return P.map(([x,z],i)=>{const[a,b]=P[(i+1)%P.length],L=Math.hypot(a-x,b-z)||1,nx=g*(b-z)/L,nz=-g*(a-x)/L;return{v:nx*.6+nz,o:x+a+z+b,s:poli([iso(x,y0,z),iso(a,y0,b),iso(a,y1,b),iso(x,y1,z)],tom(c,nz>.3?.3*nz:-.35))}}).filter(f=>f.v>0).sort((a,b)=>a.o-b.o).map(f=>f.s).join("")+poli(P.map(([x,z])=>iso(x,y1,z)),c)}
+const caixa=(x,z,w,h,y,d,c)=>prisma([[x,z],[x+w,z],[x+w,z+h],[x,z+h]],y,y+d,c);
+const disco=(x,z,r,y,d,c)=>prisma(Array.from({length:24},(_,i)=>[x+r*Math.cos(i/12*Math.PI),z+r*Math.sin(i/12*Math.PI)]),y,y+d,c);
+const cena=(vb,corpo,cl="i3d",rot="")=>`<svg class="${cl}" viewBox="${vb}" ${rot?`role="img" aria-label="${rot}"`:'aria-hidden="true"'}>${corpo}</svg>`;
+const M="#9aa7b4",E="#4b5662",AM="#ffb020",R="#e5484d",N="#2a2f36";
+const SIS={
+ motor:caixa(0,0,26,16,0,16,M)+caixa(3,16,20,5,3,10,AM)+[7,13,19].map(x=>caixa(x-2,21,4,4,6,4,E)).join("")+disco(26,7,5,6,4,E),
+ correias:disco(6,8,10,0,6,E)+disco(30,14,7,0,6,M)+`<path d="M${iso(4,6,18)} L${iso(30,6,21)} M${iso(8,6,-2)} L${iso(32,6,7)}" stroke="${AM}" stroke-width="3" fill="none"/>`+disco(6,8,3,6,2,AM)+disco(30,14,2.5,6,2,AM),
+ freio:disco(14,12,15,0,4,M)+disco(14,12,6,4,4,E)+caixa(19,14,10,12,2,7,R),
+ "câmbio":disco(4,11,12,0,7,E)+prisma([[4,2],[30,6],[30,17],[4,21]],0,10,M)+disco(32,11,4,2,5,AM),
+ escapamento:caixa(-6,8,16,4,4,4,E)+caixa(8,3,22,13,0,12,M)+caixa(30,8,12,4,4,4,E)+caixa(40,7,3,6,3,6,AM),
+ "suspensão":caixa(4,0,20,3,0,14,E)+[5,10,15,20].map(z=>caixa(6,z,16,2.5,1,12,AM)).join("")+caixa(11,23,6,7,4,6,M)+caixa(4,30,20,3,0,14,E),
+ rodas:disco(14,14,16,0,10,N)+disco(14,14,10,10,1,M)+disco(14,14,3,11,3,AM),
+ "não tenho certeza":caixa(0,0,22,22,0,18,E)+`<text x="3" y="6" text-anchor="middle" font="700 20px system-ui" fill="${AM}" style="font:700 20px system-ui">?</text>`};
+const ico3=k=>cena("-24 -32 64 60",SIS[k]);
+const TIPO={hatch:[[0,6],[0,19],[8,31],[36,31],[47,21],[62,18],[64,6]],sedan:[[0,6],[0,19],[13,21],[22,31],[42,31],[52,21],[68,18],[70,6]],suv:[[0,7],[0,25],[5,37],[41,37],[50,25],[64,22],[65,7]],picape:[[0,7],[0,21],[26,21],[27,35],[48,35],[56,23],[72,20],[73,7]]};
+const VIDRO={hatch:[[5,21],[10,28.5],[34,28.5],[43,21]],sedan:[[18,22],[24,28.5],[40,28.5],[48,22]],suv:[[4,26],[7,34],[39,34],[46,26]],picape:[[30,23],[30,32],[46,32],[53,23]]};
+const CORES={Branco:"#e8ecef",Prata:"#aab4bd",Preto:"#343b44",Vermelho:"#c8313c",Azul:"#2367c9",Amarelo:"#f2b200"};
+const CAT3={"Volkswagen":{Gol:"hatch",Polo:"hatch",Virtus:"sedan","T-Cross":"suv",Saveiro:"picape"},"Chevrolet":{Onix:"hatch","Onix Plus":"sedan",Tracker:"suv",S10:"picape"},"Fiat":{Argo:"hatch",Cronos:"sedan",Pulse:"suv",Strada:"picape"},"Toyota":{Yaris:"hatch",Corolla:"sedan","Corolla Cross":"suv",Hilux:"picape"},"Hyundai":{HB20:"hatch",HB20S:"sedan",Creta:"suv"}};
+function carro(v,cl="i3d"){const t=v.tipo||CAT3[v.marca]?.[v.modelo]||"hatch",P=TIPO[t],c=CORES[v.cor]||CORES.Prata,L=P.at(-1)[0],D=26;
+ const roda=x=>disco(x,7,8,D-4,5,N)+disco(x,7,4,D+1,1,"#c5ced6");
+ return cena(`-28 -36 ${(L+D)*.866+6} ${(L+D)*.5+42}`,`<ellipse cx="${(L-D)*.43}" cy="${(L+D)*.25}" rx="${L*.6}" ry="${L*.2}" fill="#0007" transform="rotate(30 ${(L-D)*.43} ${(L+D)*.25})"/>`+prisma(P,0,D,c)+poli(VIDRO[t].map(([x,z])=>iso(x,D,z)),"#152433")+caixa(L-2,12,2,4,D-8,6,"#ffe9a8")+roda(14)+roda(L-14),cl,`Carro ${t} ${v.cor||"prata"} ilustrativo`)}
+const escolha=(k,r,op)=>`<label for="${k}">${r}</label><select id="${k}" data-f="${k}" data-re="1"><option value="">Escolha</option>${op.map(o=>`<option ${d[k]==o?"selected":""}>${o}</option>`).join("")}</select>`;
+const HI=[ico3("motor"),ico3("correias"),ico3("motor")];
+const nomeV=v=>`${esc(v.marca)} ${esc(v.modelo)} ${esc(v.ano)}`;
+const cardT=(t,i)=>{const v=VEI[t.vid];return bt(`<span class="tag">${ETAPA[t.etapa]}</span>${comIc(carro(v,"mini"),`<b>${nomeV(v)}</b><br><small>${esc(CLI[v.cli].n)} · ${esc(v.placa)}</small>`)}<div class="bar"><i style="width:${t.etapa=="testes"?30*prog(t)/total(t):{bancada:45,final:60,aguardando:70,manut:85}[t.etapa]||100}%"></i></div>`,"abrir:"+i,"card")};
+const lista=(a,vazio)=>a.join("")||`<p class="dim">${vazio}</p>`;
+const triagens=f=>TRI.map((t,i)=>f(t)?cardT(t,i):"").filter(Boolean);
+const aberta=t=>!["arquivada","recusada"].includes(t.etapa);
+const total=t=>ROT[t.rot][1].reduce((s,k)=>s+TESTE[k][1].length,0);
+const prog=t=>ROT[t.rot][1].reduce((s,k)=>s+(t.feito[k]||0),0);
+const barra=(a,b)=>`<div class="bar" role="progressbar" aria-valuenow="${a}" aria-valuemax="${b}"><i style="width:${100*a/b}%"></i></div><small>${a} de ${b} passos</small>`;
+const aviso='<div class="card aviso">Triagem, não é laudo nem garantia. Confirme na bancada. Hipóteses de exemplo.</div>';
+
+const T={
+home:()=>{const n=e=>TRI.filter(t=>t.etapa==e).length;return["Início",`<div class="card hero"><small>OFICINA EXEMPLO</small><h3>Ouça o motor.<br>Confirme na bancada.</h3>${onda}${bt("Iniciar nova triagem","nova","p w")}</div>
+ <div class="g"><div class="card kpi"><b>${TRI.filter(aberta).length}</b><small>em aberto</small></div><div class="card kpi"><b>${n("aguardando")}</b><small>aguardando aprovação</small></div></div>
+ <h2>Pátio por etapa</h2><div class="card etapas">${["testes","bancada","final","aguardando","manut"].map((e,i)=>`<div class="${n(e)?"on":""}"><b>${n(e)}</b><small>${["Testes","Bancada","Diagn.","Aprov.","Manut."][i]}</small></div>`).join("")}</div>
+ <h2>Continuar de onde parou</h2>${lista(triagens(aberta),"Nada pendente. Toque em + para começar.")}
+ <h2>Queixas no mês (exemplo)</h2><div class="card">${[["Correias",70,ico3("correias")],["Motor",45,ico3("motor")],["Freio",20,ico3("freio")]].map(([r,v,i])=>`<div class="ic linha">${i}<div style="flex:1">${r}<div class="bar"><i style="width:${v}%"></i></div></div></div>`).join("")}</div>`]},
+triagens:()=>["Triagens",`<div class="chips">${["abertas","aguardando","manutenção","encerradas"].map(f=>bt(f,"filtro:"+f,"",`aria-pressed="${(d.filtro||"abertas")==f}"`)).join("")}</div>`+lista(triagens({abertas:aberta,aguardando:t=>t.etapa=="aguardando","manutenção":t=>t.etapa=="manut",encerradas:t=>!aberta(t)}[d.filtro||"abertas"]),"Nenhuma triagem aqui.")],
+veiculos:()=>["Veículos",lista(VEI.map((v,i)=>bt(comIc(carro(v,"mini"),`<b>${nomeV(v)}</b><br><small>${esc(v.placa)} · ${esc(CLI[v.cli].n)}</small>`),"veiculo:"+i,"card")),"Nenhum veículo.")],
+veiculo:i=>{const v=VEI[i];return["Veículo",`<div class="card">${carro(v,"carrao")}<b>${nomeV(v)} ${esc(v.var)}</b><br>Placa ${esc(v.placa)} · ${esc(v.km)} km<br><small>Adaptações: ${esc(v.adap)||"nenhuma"}<br>Cliente: ${esc(CLI[v.cli].n)}</small></div><h2>Histórico</h2>${lista(triagens(t=>t.vid==i),"Sem triagens.")}`]},
+clientes:()=>["Clientes",lista(CLI.map((c,i)=>bt(`<span class="tag">${c.t}</span><b>${esc(c.n)}</b><br><small>${esc(c.c)}</small>`,"cliente:"+i,"card")),"Nenhum cliente."),["+ Cliente","ir:novoCli"]],
+cliente:i=>["Cliente",`<div class="card"><b>${esc(CLI[i].n)}</b> · ${CLI[i].t}<br><small>${esc(CLI[i].c)}</small></div><h2>Veículos</h2>${lista(VEI.map((v,j)=>v.cli==i?bt(nomeV(v),"veiculo:"+j,"card"):""),"Nenhum veículo.")}`],
+selCli:()=>["1 · Cliente",lista(CLI.map((c,i)=>bt(`<span class="tag">${c.t}</span><b>${esc(c.n)}</b>`,"selCli:"+i,"card")),"Nenhum cliente."),["+ Novo cliente","ir:novoCli"]],
+novoCli:()=>["Novo cliente",`<div class="g">${["PF","PJ"].map(x=>bt(x,"tipo:"+x,"",`aria-pressed="${(d.tipo||"PF")==x}"`)).join("")}</div>${campo("nome",d.tipo=="PJ"?"Razão social":"Nome")}${campo("doc",d.tipo=="PJ"?"CNPJ (opcional)":"CPF (opcional)")}${campo("contato","Telefone ou e-mail")}<p id="msg" role="alert"></p>${bt("Salvar cliente","salvarCli","p w")}`],
+selVei:c=>["2 · Veículo",`<p class="dim">${esc(CLI[c].n)}</p>`+lista(VEI.map((v,i)=>v.cli==c?bt(`<b>${nomeV(v)}</b><br><small>${esc(v.placa)}</small>`,"selVei:"+i,"card"):""),"Este cliente ainda não tem veículo."),["+ Veículo","ir:novoVei:"+c]],
+novoVei:c=>["Novo veículo",`<div class="card palco">${carro(d,"carrao")}<small>${d.modelo?"Ilustração da carroceria, não do modelo exato":"Escolha marca, modelo e cor"}</small></div>`+escolha("marca","Marca",Object.keys(CAT3))+escolha("modelo","Modelo",Object.keys(CAT3[d.marca]||{}))+`<label>Cor</label><div class="chips">${Object.entries(CORES).map(([n,h])=>`<button data-a="cor:${n}" aria-pressed="${d.cor==n}"><span class="bola" style="background:${h}"></span>${n}</button>`).join("")}</div>`+campo("ano","Ano","number")+campo("var","Versão / motorização")+campo("placa","Placa")+campo("km","Quilometragem","number")+campo("adap","Adaptações e peças importantes trocadas")+campo("outros","Outros dados (VIN, combustível…)")+`<p id="msg" role="alert"></p>`+bt("Salvar e vincular","salvarVei:"+c,"p w")],
+rotina:v=>["3 · Rotina de diagnóstico",`<label>Categoria do ruído</label><div class="sis">${Object.keys(SIS).map(k=>`<button data-a="cat:${k}" aria-pressed="${d.cat==k}">${ico3(k)}<span>${k}</span></button>`).join("")}</div>${campo("susp","Suspeitas / queixa do cliente")}<h2>Predefinidas</h2>${Object.entries(ROT).filter(([k])=>k!="custom").map(([k,r])=>bt(`<b>${r[0]}</b><br><small>${r[1].map(x=>TESTE[x][0]).join(" + ")}</small>`,"rot:"+k+":"+v,"card")).join("")}<h2>Personalizada</h2>${Object.entries(TESTE).map(([k,x])=>`<label class="ck"><input type="checkbox" data-c="${k}" ${d["c_"+k]?"checked":""}>${x[0]}</label>`).join("")}${bt("Usar seleção","rot:custom:"+v,"w")}<div class="card dim">Rotina criada por IA a partir de conversa ou voz · em breve</div><p id="msg" role="alert"></p>`],
+testes:i=>{const t=TRI[i];return["4 · Testes",barra(prog(t),total(t))+ROT[t.rot][1].map(k=>bt(`<span class="tag">${t.feito[k]||0}/${TESTE[k][1].length}</span>`+comIc(IC[k],`<b>${TESTE[k][0]}</b>`),"teste:"+k,"card")).join("")+bt("Concluir testes","etapa:bancada","p w",prog(t)<total(t)?"disabled":"")]},
+teste:k=>{const t=TRI[ST.tri],p=t.feito[k]||0,L=TESTE[k][1];return[TESTE[k][0],barra(p,L.length)+(k=="audio"&&(p==2||p==3)?`<div class="card">${onda}<small>Gravação simulada</small></div>`:"")+L.map((x,n)=>`<div class="card" style="opacity:${n>p?.45:1}">${n<p?"✅":n+1+"."} ${x}</div>`).join("")+(p<L.length?bt("Feito, próximo passo","passo:"+k,"p w"):bt("Voltar aos testes","voltar","p w"))]},
+bancada:i=>{const t=TRI[i];return["5 · Teste de bancada",aviso+HIP.map((h,n)=>`<div class="card">${comIc(HI[n],`<b>${n+1}ª · ${h[0]}</b>`)}<p class="dim">${h[1]}</p><div class="g3">${["confirmada","descartada","não testei"].map(r=>bt(r,`res:${n}:${r}`,"",`aria-pressed="${t.res[n]==r}"`)).join("")}</div></div>`).join("")+campo("causa","Outra causa encontrada (opcional)")+bt("Finalizar checklist","etapa:final","p w",Object.keys(t.res).length<HIP.length?"disabled":"")]},
+final:i=>{const t=TRI[i];return["6 · Diagnóstico final",`<h2>Relatório técnico</h2>${HIP.map((h,n)=>`<div class="card">${tag(t.res[n])}${comIc(HI[n],h[0])}</div>`).join("")}<h2>Orçamento por urgência</h2>${lista(HIP.map((h,n)=>t.res[n]=="confirmada"?`<div class="card">${tag(h[2])}${comIc(HI[n],`${h[0]}<br><small>Valor: a informar pela oficina</small>`)}</div>`:""),"Nenhuma hipótese confirmada.")}${bt("Gerar e enviar para aprovação","etapa:aguardando","p w")}`]},
+aguardando:i=>{const t=TRI[i];return["7 · Aguardando aprovação",`<p class="dim">Marque o que o cliente aprovou.</p>${HIP.map((h,n)=>t.res[n]=="confirmada"?`<label class="ck"><input type="checkbox" data-apr="${n}" ${t.apr[n]?"checked":""}>${h[0]} (${h[2]})</label>`:"").join("")}${bt("Registrar aprovação","aprovar","p w")}${bt("Cliente não aprovou","etapa:recusada","w")}`]},
+manut:i=>{const t=TRI[i],ap=HIP.filter((h,n)=>t.apr[n]),chk=["Gravar o áudio de novo e comparar","Reler os códigos OBD2","Testar com o motor quente"];return["8 · Manutenção",`<h2>Recomendações</h2>${ap.map(h=>`<div class="card"><b>${h[0]}</b><br><small>${h[1]}</small></div>`).join("")}<h2>Peças</h2><div class="card">Lista, códigos OEM e equivalentes: a confirmar (base curada)</div><h2>Diagramas e torques</h2><div class="card">Sem fonte curada: a confirmar</div><h2>Validação do serviço</h2>${chk.map((c,n)=>`<label class="ck"><input type="checkbox" data-m="${n}" ${t.manut[n]?"checked":""}>${c}</label>`).join("")}${bt("Concluir e arquivar","etapa:arquivada","p w",chk.every((c,n)=>t.manut[n])?"":"disabled")}`]},
+arquivada:i=>["Arquivada",`<div class="card">✅ Triagem registrada no histórico do veículo.</div>${bt("Ver histórico","veiculo:"+TRI[i].vid,"p w")}`],
+recusada:i=>["Não aprovada",`<div class="card">Registrada no histórico, sem manutenção.</div>${bt("Ver histórico","veiculo:"+TRI[i].vid,"p w")}`]};
+
+const ABAS=[["home","Início"],["triagens","Triagens"],[null,"+"],["veiculos","Veículos"],["clientes","Clientes"]];
+function desenhar(){const[tit,corpo,fab]=T[ST.t](ST.i);
+ $("header").innerHTML=(pilha.length?bt("←","voltar","",'aria-label="Voltar"'):"")+(pilha.length?"":LOGO)+`<h1>${ST.t=="home"?"AudioMech":tit}</h1>`;
+ $("main").innerHTML=corpo;
+ $("#extra").innerHTML=fab?bt(fab[0],fab[1],"p",'id="fab"'):"";
+ $("footer").innerHTML=ABAS.map(([k,r])=>k?bt(IC[{home:"home",triagens:"lista",veiculos:"carro",clientes:"gente"}[k]]+r,"aba:"+k,"",ST.t==k?'aria-current="page"':""):bt(r,"nova","mais",'aria-label="Nova triagem"')).join("")}
+function ir(t,i,extra){pilha.push(ST);ST={...ST,t,i,...extra};desenhar()}
+const erro=m=>$("#msg").textContent=m;
+const trocar=(t,i)=>{ST={...ST,t,i};desenhar()};
+const A={
+ aba:k=>{pilha=[];d={};ST={t:k};desenhar()},nova:()=>{d={};ir("selCli")},
+ voltar:()=>{ST=pilha.pop()||{t:"home"};desenhar()},
+ ir:(t,i)=>{d={};ir(t,i===undefined?undefined:+i,{fluxo:ST.t=="selCli"||ST.t=="selVei"})},
+ cor:n=>{d.cor=n;desenhar()},cat:k=>{d.cat=k;desenhar()},
+ filtro:f=>{d.filtro=f;desenhar()},tipo:x=>{d.tipo=x;desenhar()},
+ veiculo:i=>ir("veiculo",+i),cliente:i=>ir("cliente",+i),
+ selCli:i=>ir("selVei",+i),selVei:i=>{d={};ir("rotina",+i)},
+ salvarCli:()=>{if(!d.nome||!d.contato)return erro("Informe nome e contato.");CLI.push({n:d.nome,t:d.tipo||"PF",c:d.contato});const n=CLI.length-1;ST=pilha.pop();ST.t=="selCli"?ir("selVei",n):desenhar()},
+ salvarVei:c=>{if(["marca","modelo","cor","ano","var","placa","km"].some(k=>!d[k]))return erro("Preencha marca, modelo, cor, ano, versão, placa e quilometragem.");VEI.push({...d,cli:+c});ST=pilha.pop();d={};ir("rotina",VEI.length-1)},
+ rot:(k,v)=>{if(!d.cat)return erro("Escolha a categoria do ruído.");
+  if(k=="custom"){const sel=Object.keys(TESTE).filter(x=>d["c_"+x]);if(!sel.length)return erro("Marque ao menos um teste.");ROT.custom=["Personalizada",sel]}
+  if(ROT[k][1].includes("audio")&&!["motor","correias"].includes(d.cat))return erro(`A categoria "${d.cat}" ainda não tem cobertura de áudio. Nada foi descontado da franquia.`);
+  const chave=k=="custom"?"custom"+TRI.length:k;ROT[chave]=ROT[k];
+  TRI.push(novaT(+v,chave,"testes"));pilha=[{t:"home"}];d={};ST={t:"testes",i:TRI.length-1,tri:TRI.length-1};desenhar()},
+ abrir:i=>{d={};const t=TRI[+i];ir(t.etapa,+i,{tri:+i})},
+ teste:k=>ir("teste",k),
+ passo:k=>{const t=TRI[ST.tri];t.feito[k]=(t.feito[k]||0)+1;desenhar()},
+ etapa:e=>{TRI[ST.tri].etapa=e;trocar(e,ST.tri)},
+ res:(n,r)=>{TRI[ST.tri].res[n]=r;desenhar()},
+ aprovar:()=>{const t=TRI[ST.tri];if(!Object.values(t.apr).some(Boolean))return;A.etapa("manut")}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const[f,...a]=b.dataset.a.split(":");A[f](...a)});
+document.addEventListener("input",e=>{const x=e.target.dataset;if(x.f)d[x.f]=e.target.value});
+document.addEventListener("change",e=>{const x=e.target.dataset,v=e.target.checked,t=TRI[ST.tri];
+ if(x.re){if(x.f=="marca")d.modelo="";desenhar()}if(x.c)d["c_"+x.c]=v;if(x.apr)t.apr[x.apr]=v;if(x.m){t.manut[x.m]=v;desenhar()}});
+desenhar();
+</script>
+</body>
+</html>

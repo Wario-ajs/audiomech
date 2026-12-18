@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AudioMech · três estilos</title>
+<style>
+body{margin:0;background:#777d84;font:15px/1.4 system-ui,sans-serif;padding:16px;text-align:center}
+#troca button{font:600 15px system-ui;min-height:40px;padding:0 18px;margin:0 4px}
+#palco{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;text-align:left}
+h2{font-size:16px;color:#fff;text-align:center}
+.f{width:340px;height:700px;border-radius:30px;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;overflow:hidden;font-family:var(--font)}
+.top{display:flex;align-items:center;gap:8px;padding:18px 18px 8px;font-weight:700;font-size:19px}
+.m{flex:1;overflow:auto;padding:0 18px}
+.c{background:var(--cx);border:var(--bd);border-radius:var(--r);padding:12px;margin:10px 0;box-shadow:var(--sh)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g .c{margin:4px 0}.g b{font-size:28px;display:block}
+small{color:var(--dim)}h3{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 2px}
+.tag{float:right;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--u);color:var(--ut)}
+.bar{height:8px;border-radius:8px;background:#8884;margin-top:8px}.bar i{display:block;height:100%;border-radius:8px;background:var(--ac)}
+.btn{display:block;text-align:center;padding:14px;border-radius:var(--r);background:var(--ac);color:var(--on);font-weight:700;margin:10px 0}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;font-size:11px;color:var(--dim);background:var(--cx);padding:8px 4px 14px}
+.nav i{font-style:normal;background:var(--ac);color:var(--on);width:52px;height:52px;border-radius:var(--fab);display:grid;place-items:center;font-size:28px;margin:auto}
+.nav span:first-child{color:var(--hi)}
+.ic{display:flex;gap:10px;align-items:center}.ic svg{flex:none;width:44px;height:44px;border-radius:10px;background:#8882;padding:8px}
+.tec{--bg:#111417;--cx:#1b2025;--tx:#f1f3f5;--dim:#a4adb6;--ac:#ffb020;--hi:#ffb020;--on:#181100;--r:12px;--fab:50%;--bd:1px solid #333b43;--sh:none;--font:system-ui}
+.game{--bg:#14233a;--cx:#1f3657;--tx:#fff;--dim:#a9c1e3;--ac:#ff6a2b;--hi:#ffd23f;--on:#1c0a00;--r:6px;--fab:12px;--bd:2px solid #4a77b5;--sh:0 4px 0 #0a1424;--font:"Trebuchet MS",sans-serif}
+.cla{--bg:#f4f6f8;--cx:#fff;--tx:#17212b;--dim:#55636f;--ac:#1259c3;--hi:#1259c3;--on:#fff;--r:14px;--fab:50%;--bd:1px solid #dde3e9;--sh:0 1px 3px #0001;--font:"Segoe UI",system-ui}
+</style></head><body>
+<div id="troca"><button data-t="home">Tela inicial</button> <button data-t="bancada">Teste de bancada</button></div>
+<div id="palco"></div>
+<script>
+const logo='<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="var(--ac)"/><path d="M4 15h4l3-8 5 16 3-11 2 3h5" fill="none" stroke="var(--on)" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+const peca=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${d}</svg>`;
+const I={motor:peca('<path d="M4 10h3V7h8v3h3l2 3v5H8l-4-3z M9 7V4h4v3"/>'),correia:peca('<circle cx="7" cy="12" r="4"/><circle cx="18" cy="12" r="3"/><path d="M7 8l11 1M7 16l11-1"/>')};
+const tag=(t,c,f="#fff")=>`<span class="tag" style="--u:${c};--ut:${f}">${t}</span>`;
+const tri=(s,v,c,e,p)=>`<div class="c">${tag(e,"#8883","var(--tx)")}<div class="ic">${s=="game"?I.motor:""}<div><b>${v}</b><br><small>${c}</small></div></div><div class="bar"><i style="width:${p}%"></i></div></div>`;
+const hip=(s,ic,n,d,u,c,f)=>`<div class="c">${tag(u,c,f)}<div class="ic">${s=="game"?I[ic]:""}<b>${n}</b></div><small>${d}</small><div class="g" style="margin-top:8px"><div class="c">Confirmada</div><div class="c">Descartada</div></div></div>`;
+const tela={
+home:s=>`<div class="g"><div class="c"><b>3</b><small>${s=="game"?"carros na oficina":"em aberto"}</small></div><div class="c"><b>1</b><small>aguardando aprovação</small></div></div><h3>Continuar</h3>
+${tri(s,"Hatch Exemplo 2018","Maria Exemplo · AAA0A00","Testes",40)}${tri(s,"Sedã Exemplo 2020","Frota Exemplo · BBB1B11","Bancada",70)}<h3>Insights (exemplo)</h3><div class="c">Correia foi a queixa mais comum no mês.</div>`,
+bancada:s=>`<div class="c"><small>Triagem, não é laudo nem garantia. Confirme na bancada.</small></div>
+${hip(s,"motor","Folga de válvulas","Medir a folga (valor a confirmar)","Moderado","#e8a400","#1a1200")}${hip(s,"correia","Tensor da correia","Inspecionar correia e tensor","Crítico","#d33")}<span class="btn">Finalizar checklist</span>`};
+function mostrar(t){palco.innerHTML=[["tec","A · Oficina técnica"],["game","B · Game de garagem"],["cla","C · Claro e profissional"]].map(([s,n])=>`<div><h2>${n}</h2><div class="f ${s}"><div class="top">${logo}${t=="home"?"AudioMech":"Teste de bancada"}</div><div class="m">${tela[t](s)}</div><div class="nav"><span>Início</span><span>Triagens</span><i>+</i><span>Veículos</span><span>Clientes</span></div></div></div>`).join("")}
+troca.onclick=e=>{if(e.target.dataset.t)mostrar(e.target.dataset.t)};mostrar("home");
+</script></body></html>

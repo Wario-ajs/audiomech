@@ -23,6 +23,12 @@ ultima_revisao: 2026-12-18
 | RF-07 | Ler ou anexar DTCs via OBD2 Bluetooth e cruzar com as hipóteses (fatia 2) | Alta | Laudo destaca correlações e divergências (origem: F-R07) |
 | RF-08 | Montar proposta por urgência (crítico, moderado, leve, preventivo) | Alta | Itens agrupados, com crítico visualmente distinto de preventivo (origem: F-R08) |
 | RF-09 | Registrar o resultado da confirmação em bancada (fatia 1) | Alta | Cada hipótese pode ser marcada como confirmada ou descartada, e a causa real pode ser informada quando não estiver entre elas; o registro fica ligado à triagem |
+| RF-10 | Cadastrar e listar clientes (PF ou PJ) | Alta | Nome e contato obrigatórios, documento opcional; o cadastro pode ser feito dentro da nova triagem |
+| RF-11 | Cadastrar veículos vinculados a um cliente, com histórico | Alta | Marca, modelo, ano, versão/motorização, cor, placa e quilometragem obrigatórios; marca e modelo por seleção (com opção "outro") e prévia isométrica da carroceria (hatch, sedã, SUV ou picape) na cor escolhida; adaptações e outros dados opcionais; triagens arquivadas aparecem no histórico |
+| RF-12 | Selecionar rotina de diagnóstico predefinida ou personalizada | Alta | A rotina define os testes da triagem; testes iniciais: áudio/conferência e OBD2 |
+| RF-13 | Executar os testes passo a passo, com progresso, e retomar triagens incompletas | Alta | A conclusão só é liberada com todos os passos feitos; o progresso é salvo |
+| RF-14 | Registrar a aprovação do orçamento item a item | Alta | Triagem fica aguardando aprovação; a oficina marca os itens aprovados ou a recusa |
+| RF-15 | Conduzir a manutenção aprovada e arquivar a triagem | Alta | Recomendações, peças e diagramas (com lacunas explícitas) e checklist de validação completo antes de arquivar |
 
 ## Requisitos não funcionais
 | ID | Requisito | Critério |
@@ -37,5 +43,7 @@ ultima_revisao: 2026-12-18
 - a confirmar
 
 ## Fora desta versão (backlog)
+- Rotina de diagnóstico elaborada por IA a partir de chat ou transcrição de voz das suspeitas.
+- Escopo da fatia 1: navegação completa; só o teste de áudio funciona de verdade. OBD2, peças e diagramas ficam simulados.
 - Central de compras/afiliação (F-08), PDF/link do laudo (F-09) e triagem expressa B2C (F-10): desejáveis.
 - Estetoscópio eletrônico (F-11) e ERP/emissão fiscal (F-12): depois.

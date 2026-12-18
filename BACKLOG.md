@@ -13,3 +13,9 @@
 | TSK-007 | stack | 1 | agora | G | a-fazer | - | RF-06 RNF-04 RN-04 | Montar a base curada da 1ª família de motor (hipóteses, fontes e lacunas) |
 | TSK-008 | stack | 1 | agora | M | a-fazer | TSK-007 | RF-02 RF-03 | Testar o motor de hipóteses com 20-30 áudios reais e escolher provedor |
 | TSK-009 | features | 1 | agora | P | a-fazer | TSK-006 | RF-09 | Registrar o resultado da confirmação em bancada |
+| TSK-010 | interface | 1 | agora | M | a-fazer | - | RF-13 | Protótipo visual aprovado e design system (tokens e componentes base) |
+| TSK-011 | interface | 1 | agora | M | a-fazer | TSK-010 | RF-13 | Navegação por abas, início e lista de triagens |
+| TSK-012 | features | 1 | agora | M | a-fazer | TSK-002 | RF-10 RF-11 | Cadastro de clientes e veículos com histórico |
+| TSK-013 | features | 1 | agora | M | a-fazer | TSK-012 | RF-12 RF-13 | Rotinas e testes guiados com progresso |
+| TSK-014 | features | 1 | agora | M | a-fazer | TSK-006 | RF-08 RF-14 | Diagnóstico final e aprovação por item |
+| TSK-015 | features | 1 | agora | M | a-fazer | TSK-014 | RF-15 | Manutenção, checklist de validação e arquivamento |

@@ -23,7 +23,9 @@ ultima_revisao: 2026-12-18
 | Infra/CI | a confirmar | | |
 
 ## ✅ Bibliotecas permitidas
-- a confirmar
+- React Native Reusables (MIT): componentes de interface; conferir compatibilidade com Expo e web ao iniciar o código.
+- Lucide: ícones comuns.
+- `react-native-svg`: ícones isométricos, carroceria, onda sonora e gráficos.
 
 ## ⛔ Proibido / não usar
 - <lib/prática> — <motivo>

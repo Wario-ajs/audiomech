@@ -18,14 +18,20 @@ ultima_revisao: 2026-12-18
 | Comprador/avaliador de usados | Vistoria e avaliação pré-compra | Identificar problema oculto e custo de reparo com agilidade | a confirmar |
 | Dono de carro (B2C, fase posterior) | Ouve um ruído anômalo | Ansiedade e receio de orçamento abusivo | a confirmar |
 
+## Navegação
+Abas: Início (triagens incompletas e insights), Triagens, + (nova triagem), Veículos e Clientes.
+
 ## Jornada principal (do cadastro ao valor)
 | Etapa | O que o usuário faz | O que o produto faz | Momento "aha" / risco de abandono |
 |---|---|---|---|
-| 1. Veículo | Informa marca, modelo, ano, motorização, categoria do ruído e suspeitas | Valida o contexto mínimo | |
-| 2. Captura | Grava áudio guiado (ex.: 10s em marcha lenta, depois até 2.500 RPM) | Valida a qualidade | Risco: regravações |
-| 3. Laudo | Lê as hipóteses | Ranqueia com ordem e justificativa, sem percentual | **Aha:** ranking relevante para o mecânico |
-| 4. Confirmação | Executa o checklist | Mostra o playbook | |
-| 5. Ação | Consulta o pacote técnico | OEM/equivalentes, torques, referências | |
+| 1. Cliente | Seleciona ou cadastra o cliente (PF/PJ) | Lista e cadastro | |
+| 2. Veículo | Seleciona ou cadastra o veículo do cliente | Vincula ao cliente e mostra histórico | |
+| 3. Rotina | Informa categoria e suspeitas e escolhe a rotina | Monta a bateria de testes | |
+| 4. Testes | Segue o passo a passo (áudio, OBD2) | Mostra progresso e valida a captura | Risco: regravações |
+| 5. Bancada | Confirma ou descarta cada hipótese | Ranqueia com ordem e justificativa, sem percentual | **Aha:** ranking relevante para o mecânico |
+| 6. Diagnóstico final | Revisa e envia o orçamento | Relatório técnico e comercial por urgência | |
+| 7. Aprovação | Marca os itens aprovados pelo cliente | Fila de espera | |
+| 8. Manutenção | Executa o serviço e o checklist de validação | Recomendações, peças e diagramas; arquiva no histórico | |
 
 ## Onboarding
 - Passos obrigatórios: <lista curta>
