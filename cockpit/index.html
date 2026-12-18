@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cockpit</title>
+<style>
+:root{--bg:#0b0e0b;--pn:#111611;--ln:#2a3a2a;--tx:#c8e6c8;--dim:#6f8a6f;--ok:#7CFC7C;--am:#ffbf47;--er:#ff6b6b;--ci:#6fd3ff;--cx:#0d120d;--sobre:#0b0e0b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 "Cascadia Mono","JetBrains Mono",Consolas,"Courier New",monospace}
+body{padding:12px 16px 32px}
+a{color:var(--ci)}
+.dim{color:var(--dim)}.ok{color:var(--ok)}.am{color:var(--am)}.er{color:var(--er)}.ci{color:var(--ci)}
+header{border:1px solid var(--ln);background:var(--pn);padding:8px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 18px;align-items:start}
+.logo{color:var(--ok);white-space:pre;line-height:1.1;font-size:12px}
+.vivo{display:flex;flex-wrap:wrap;gap:6px 18px}
+.vivo b{color:var(--am);font-weight:normal}
+nav{display:flex;gap:4px;margin:12px 0 10px}
+nav button{background:none;border:1px solid var(--ln);color:var(--dim);font:inherit;padding:4px 12px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--sobre);background:var(--ok);border-color:var(--ok)}
+nav button:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
+.box{border:1px solid var(--ln);background:var(--pn);padding:10px 12px;min-width:0}
+.box>h2{margin:0 0 8px;font-size:13px;font-weight:normal;color:var(--am);text-transform:uppercase;letter-spacing:.06em}
+.box>h2::before{content:"┌─ "}.box>h2::after{content:" ─"}
+table{border-collapse:collapse;width:100%}
+td,th{padding:2px 6px;text-align:left;vertical-align:top;border-bottom:1px dashed var(--ln)}
+th{color:var(--dim);font-weight:normal}
+td.n{text-align:right;white-space:nowrap}
+.barra{white-space:pre;color:var(--ok)}
+.grande{font-size:26px;color:var(--ok)}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:10px;overflow-x:auto}
+.card{border:1px solid var(--ln);padding:6px 8px;margin:0 0 6px;background:var(--cx)}
+.card .id{color:var(--ci)}
+.card.depois{opacity:.5}
+.card.critico{border-color:var(--er)}
+.tag{color:var(--dim);font-size:12px}
+.filtros{margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap}
+.filtros label{cursor:pointer}
+.bib{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:10px}
+.lista{max-height:75vh;overflow:auto}
+.lista button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--tx);font:inherit;padding:1px 4px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lista button:hover,.lista button.sel{background:var(--ok);color:var(--sobre)}
+.lista h3{font-size:12px;color:var(--am);margin:10px 0 2px;font-weight:normal}
+.doc{max-height:75vh;overflow:auto}
+.doc h1,.doc h2,.doc h3,.doc h4{color:var(--am);font-weight:normal;margin:14px 0 6px}
+.doc h1::before{content:"# "}.doc h2::before{content:"## "}.doc h3::before{content:"### "}
+.doc pre{background:var(--cx);border:1px solid var(--ln);padding:8px;overflow:auto}
+.doc code{color:var(--ci)}
+.doc blockquote{border-left:2px solid var(--ln);margin:6px 0;padding:0 10px;color:var(--dim)}
+input[type=search]{background:var(--cx);border:1px solid var(--ln);color:var(--tx);font:inherit;padding:3px 6px;width:100%;margin-bottom:6px}
+.pisca{animation:p 1s steps(2) infinite}@keyframes p{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pisca{animation:none}}
+@media (max-width:760px){header{grid-template-columns:1fr}.bib{grid-template-columns:1fr}.kanban{grid-template-columns:repeat(4,85vw)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">┌──────────────┐
+│ ▓▒░ COCKPIT  │
+└──────────────┘</div>
+  <div>
+    <div id="proj" class="dim">carregando…</div>
+    <div class="vivo" id="vivo"></div>
+  </div>
+  <div class="dim" id="relogio"></div>
+</header>
+
+<nav role="tablist">
+  <button role="tab" data-aba="painel" aria-selected="true">[1] PAINEL</button>
+  <button role="tab" data-aba="backlog" aria-selected="false">[2] BACKLOG</button>
+  <button role="tab" data-aba="biblioteca" aria-selected="false">[3] BIBLIOTECA</button>
+  <button role="tab" data-aba="produto" aria-selected="false">[4] PRODUTO</button>
+</nav>
+
+<main>
+  <section id="painel" role="tabpanel">
+    <div class="grade">
+      <div class="box"><h2>Tokens gastos</h2><div id="tok"></div></div>
+      <div class="box"><h2>Progresso por fatia</h2><div id="fatias"></div></div>
+      <div class="box"><h2>Por épico</h2><div id="epicos"></div></div>
+      <div class="box"><h2>Agora</h2><div id="agora"></div></div>
+      <div class="box"><h2>Sessões</h2><div id="sessoes"></div></div>
+      <div class="box"><h2>Atividade recente</h2><div id="recentes"></div></div>
+      <div class="box"><h2>Medições (custo.md)</h2><div id="medicoes"></div></div>
+      <div class="box"><h2>Última nota de sessão</h2><pre id="nota" style="white-space:pre-wrap;margin:0"></pre></div>
+    </div>
+  </section>
+
+  <section id="backlog" role="tabpanel" hidden>
+    <div class="filtros" id="filtros"></div>
+    <div class="kanban" id="kanban"></div>
+  </section>
+
+  <section id="biblioteca" role="tabpanel" hidden>
+    <div class="bib">
+      <div class="box lista"><input type="search" id="busca" placeholder="filtrar arquivos…" aria-label="Filtrar arquivos"><div id="arquivos"></div></div>
+      <div class="box doc" id="doc"><span class="dim">Escolha um arquivo.</span></div>
+    </div>
+  </section>
+
+  <section id="produto" role="tabpanel" hidden>
+    <div class="box" style="margin-bottom:10px"><h2>Hipótese</h2><div id="p-hip"></div></div>
+    <div class="grade">
+      <div class="box"><h2>Prontidão para lançamento</h2><div id="p-pront"></div></div>
+      <div class="box"><h2>Tempo até o primeiro valor</h2><div id="p-valor"></div></div>
+      <div class="box"><h2>Burnup (escopo × feito)</h2><div id="p-burn"></div></div>
+      <div class="box"><h2>Tempo de ciclo e vazão</h2><div id="p-ciclo"></div></div>
+      <div class="box"><h2>Em andamento e bloqueios</h2><div id="p-idade"></div></div>
+      <div class="box"><h2>Previsão da fatia</h2><div id="p-prev"></div></div>
+      <div class="box"><h2>Disciplina de escopo</h2><div id="p-escopo"></div></div>
+      <div class="box"><h2>Custo × valor</h2><div id="p-custo"></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(2)+"M" : n >= 1e3 ? (n/1e3).toFixed(1)+"k" : String(n||0);
+const hora = t => t ? String(t).replace("T"," ").slice(5,16) : "-";
+function barra(v, t, w=20){ const f = t ? Math.round(w*v/t) : 0; return "[" + "█".repeat(f) + "░".repeat(w-f) + "] " + (t ? Math.round(100*v/t) : 0) + "%"; }
+
+/* abas */
+const abas = [...document.querySelectorAll("nav button")];
+function abrir(nome){ abas.forEach(b => b.setAttribute("aria-selected", b.dataset.aba === nome));
+  document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== nome);
+  if (nome === "biblioteca" && !docsCarregados) carregarDocs();
+  if (nome === "produto") atualizarProduto(); }
+abas.forEach(b => b.onclick = () => abrir(b.dataset.aba));
+document.addEventListener("keydown", e => { if (e.target.tagName === "INPUT") return;
+  const i = ["1","2","3","4"].indexOf(e.key); if (i >= 0) abrir(abas[i].dataset.aba); });
+
+/* produto */
+const vazio = t => `<span class="dim">${esc(t)}</span>`;
+const ok = b => b ? '<span class="ok">[x]</span>' : '<span class="dim">[ ]</span>';
+async function atualizarProduto(){
+  if ($("#produto").hidden) return;
+  let d; try { d = await (await fetch("/api/produto")).json(); } catch(e){ return; }
+  if (d.erro) { $("#p-hip").innerHTML = `<span class="er">${esc(d.erro)}</span>`; return; }
+  const h = d.hipotese, fa = d.fatia_atual;
+  $("#p-hip").innerHTML =
+    `<div><span class="am">hipótese</span> ${h.hipotese ? esc(h.hipotese) : vazio("a definir em SOURCE/00-produto/visao-e-escopo.md (seção Hipótese de negócio)")}</div>` +
+    (h.problema ? `<div><span class="am">problema</span> ${esc(h.problema)}</div>` : "") +
+    `<div><span class="am">métrica</span> ${h.metrica ? esc(h.metrica) : vazio("a definir (Métricas de sucesso)")}</div>` +
+    `<div style="margin-top:6px"><span class="ci">fatia ${esc(fa.fatia || "-")}</span> testa: ${fa.testa ? esc(fa.testa) : vazio("não registrado — python tools/backlog.py fatia N --testa ...")}` +
+    (fa.sinal ? ` <span class="dim">· sinal esperado:</span> ${esc(fa.sinal)}` : "") + `</div>`;
+
+  const p = d.prontidao;
+  $("#p-pront").innerHTML = `<div class="barra">${barra(p.feitos, p.total)}</div>` + p.itens.map(x => `<div>${ok(x.ok)} ${esc(x.item)}</div>`).join("");
+
+  const tv = d.tempo_ate_valor;
+  $("#p-valor").innerHTML = tv.dias != null
+    ? `<div class="grande">${tv.dias} dias</div><div class="dim">do startup (${esc(tv.inicio)}) à fatia ${esc(tv.fatia)} concluída</div>`
+    : `<div class="grande am">${tv.dias_ate_agora ?? "-"} dias</div><div class="dim">desde o startup${tv.inicio ? " (" + esc(tv.inicio) + ")" : ""}, sem fatia concluída ainda</div>`;
+  const ep = d.epicos;
+  $("#p-valor").innerHTML += `<div style="margin-top:6px">entregues · stack ${ep.entregues.stack} · features ${ep.entregues.features} · interface ${ep.entregues.interface}</div>` +
+    (ep.alerta ? `<div class="am">⚠ ${esc(ep.alerta)}</div>` : "");
+
+  const bu = d.fluxo.burnup, mx = Math.max(1, ...bu.map(x => x.escopo));
+  $("#p-burn").innerHTML = bu.length ? bu.slice(-14).map(x => { const w = 24, f = Math.round(w * x.feito / mx), e = Math.round(w * x.escopo / mx);
+    return `<div><span class="dim">${esc(x.dia)}</span> <span class="barra">${"█".repeat(f)}<span class="dim">${"▒".repeat(Math.max(0, e - f))}</span></span> ${x.feito}/${x.escopo}</div>`; }).join("")
+    + `<div class="dim">█ feito · ▒ falta · a subida do total mostra escopo novo</div>` : vazio("Sem histórico ainda: as datas começam a ser gravadas pelo backlog.py.");
+
+  const c = d.fluxo.ciclo, vz = d.fluxo.vazao, mv = Math.max(1, ...vz.map(x => x.feitas));
+  $("#p-ciclo").innerHTML = (c.amostras ? `<div>mediana <b class="am">${c.mediana} dias</b> · 85% em até <b class="am">${c.p85} dias</b> <span class="dim">(${c.amostras} tarefas)</span></div>` : vazio("Nenhuma tarefa concluída com histórico."))
+    + `<div style="margin-top:6px" class="dim">tarefas concluídas por semana</div>` + vz.map(x => `<div><span class="dim">${esc(x.semana)}</span> <span class="barra">${"█".repeat(Math.round(14 * x.feitas / mv))}</span> ${x.feitas}</div>`).join("");
+
+  const id = d.fluxo.idades, bl = d.fluxo.bloqueadas;
+  $("#p-idade").innerHTML = (id.length ? id.map(x => `<div class="${x.alerta ? "am" : ""}">${x.alerta ? "⚠ " : ""}<span class="ci">${esc(x.id)}</span> [${esc(x.status)}] ${x.dias} dias · ${esc(x.tarefa)}</div>`).join("") : vazio("nenhuma tarefa em andamento"))
+    + `<div class="dim" style="margin-top:4px">alerta acima de ${d.fluxo.limite_idade} dias</div>`
+    + (bl.length ? `<div style="margin-top:6px" class="am">bloqueadas (${bl.length})</div>` + bl.map(x => `<div><span class="ci">${esc(x.id)}</span> espera ${esc(x.espera.join(", "))}</div>`).join("") : "");
+
+  const pv = d.fluxo.previsao;
+  $("#p-prev").innerHTML = pv.status === "ok"
+    ? `<div class="grande">${esc(pv.data)}</div><div class="dim">fatia ${esc(pv.fatia)} · faltam ${pv.faltam} tarefas · ritmo ${pv.por_dia}/dia</div>`
+    : `<div class="am">dados insuficientes</div><div class="dim">${pv.concluidas} de ${pv.minimo} tarefas concluídas necessárias para prever com base no ritmo real</div>`;
+
+  const es = d.escopo;
+  $("#p-escopo").innerHTML = `<table><tr><th>fatia</th><th class="n">planejadas</th><th class="n">entraram depois</th><th class="n">"depois"</th></tr>` +
+    es.por_fatia.map(x => `<tr><td>${esc(x.fatia)}</td><td class="n">${x.planejadas}</td><td class="n ${x.adicionadas ? "am" : ""}">${x.adicionadas}</td><td class="n">${x.depois}</td></tr>`).join("") + "</table>"
+    + `<div style="margin-top:6px">taxa de "depois" <b class="am">${es.taxa_depois}%</b> <span class="dim">(${es.depois} de ${es.total})</span></div>`
+    + `<div>retrabalho <b class="${es.retrabalho.length ? "am" : "ok"}">${es.retrabalho.length}</b>${es.retrabalho.length ? " · " + esc(es.retrabalho.join(", ")) : ""}</div>`
+    + `<div>requisitos com tarefa ${d.cobertura.pct != null ? `<b class="am">${d.cobertura.pct}%</b> <span class="dim">(${d.cobertura.com_tarefa}/${d.cobertura.ids})</span>` : vazio("sem IDs no SOURCE ainda")}</div>`;
+
+  const cv = d.custo_valor, lim = (v, l) => v == null ? vazio("-") : `<b class="${v > l ? "er" : "ok"}">${v}%</b> <span class="dim">(limite ${l}%)</span>`;
+  $("#p-custo").innerHTML = `<div>média por entrega ${cv.media_por_entrega != null ? `<b class="am">${fmt(cv.media_por_entrega)}</b> tokens` : vazio("sem entrega com sessão registrada")}</div>`
+    + `<div>reaproveitamento de cache ${cv.cache_pct != null ? `<b class="ok">${cv.cache_pct}%</b>` : vazio("-")}</div>`
+    + `<div>subagentes ${lim(cv.subagentes_pct, cv.limite_subagentes)}</div><div>custo fixo ${lim(cv.fixo_pct, cv.limite_fixo)}</div>`
+    + (cv.por_fatia.length ? `<div style="margin-top:6px" class="dim">por fatia</div>` + cv.por_fatia.map(x => `<div>fatia ${esc(x.fatia)} · ${fmt(x.tokens)}</div>`).join("") : "")
+    + (cv.por_tarefa.length ? `<div style="margin-top:6px" class="dim">tarefas mais caras</div>` + cv.por_tarefa.slice(0,5).map(x => `<div><span class="ci">${esc(x.id)}</span> ${fmt(x.tokens)} · ${esc(x.tarefa)}</div>`).join("") : "")
+    + `<div class="dim" style="margin-top:6px">fora de tarefa: ${fmt(cv.sem_tarefa)} · atribuição aproximada pelo horário da tarefa em andamento</div>`;
+}
+setInterval(atualizarProduto, 10000);
+
+/* painel */
+let ultimoEstado = null, filtroEpico = new Set(["stack","features","interface"]), mostrarDepois = false;
+async function atualizar(){
+  try { const r = await fetch("/api/estado"); ultimoEstado = await r.json(); desenhar(ultimoEstado); }
+  catch(e){ $("#proj").innerHTML = '<span class="er">cockpit sem conexão com o servidor</span>'; }
+}
+let temaAtual = null;
+function aplicarTema(nome, paleta){
+  if (!paleta || nome === temaAtual) return;
+  for (const [k, v] of Object.entries(paleta)) document.documentElement.style.setProperty("--" + k, v);
+  document.documentElement.dataset.tema = temaAtual = nome;
+}
+function desenhar(e){
+  aplicarTema(e.tema, e.paleta);
+  const m = e.modo;
+  $("#proj").innerHTML = `<span class="ok">${esc(m.projeto)}</span> · modo <b class="am">${esc(m.modo)}</b> · nível ${esc(m.nivel)} · ciclo ${esc(m.ciclo)}`;
+  $("#relogio").textContent = hora(e.agora);
+  const s = e.ao_vivo.sessoes;
+  const sub = s.reduce((a,x) => a + x.subagentes, 0);
+  const skills = [...new Set(s.flatMap(x => x.skills))];
+  const tarefa = e.tarefas[0];
+  $("#vivo").innerHTML =
+    `<span>sessões <b>${s.length}</b>${s.some(x=>x.trabalhando) ? ' <span class="ok pisca">●</span>' : ""}</span>` +
+    `<span>subagentes <b>${sub}</b></span>` +
+    `<span>skills <b>${skills.length ? esc(skills.join(", ")) : "-"}</b></span>` +
+    `<span>tarefa <b>${tarefa ? esc(tarefa.id + " " + tarefa.tarefa) : "nenhuma"}</b></span>`;
+
+  const t = e.custo.total.tokens, tot = Object.values(t).reduce((a,b)=>a+b,0);
+  $("#tok").innerHTML = `<div class="grande">${fmt(tot)}</div><div class="dim">fonte: ${esc(e.custo.fonte)}</div><table>
+    <tr><td>entrada</td><td class="n">${fmt(t.entrada)}</td></tr><tr><td>saída</td><td class="n">${fmt(t.saida)}</td></tr>
+    <tr><td>cache (escrita)</td><td class="n">${fmt(t.cache_escrita)}</td></tr><tr><td>cache (leitura)</td><td class="n">${fmt(t.cache_leitura)}</td></tr>
+    ${Object.entries(e.custo.total.modelos).map(([k,v]) => `<tr><td class="dim">${esc(k)}</td><td class="n">${fmt(v)}</td></tr>`).join("")}</table>`;
+
+  const f = e.backlog.fatias;
+  $("#fatias").innerHTML = f.length ? f.map(x => `<div>fatia ${esc(x.fatia)} <span class="barra">${barra(x.feitos, x.total)}</span> <span class="dim">${x.feitos}/${x.total}</span></div>`).join("")
+    : '<span class="dim">Backlog vazio. Use a skill priorizar-backlog.</span>';
+  $("#epicos").innerHTML = Object.entries(e.backlog.epicos).map(([k,x]) => `<div>${esc(k.padEnd(9," "))} <span class="barra">${barra(x.feitos, x.total, 14)}</span></div>`).join("") || '<span class="dim">-</span>';
+
+  $("#agora").innerHTML = (e.tarefas.length ? e.tarefas.map(x => `<div><span class="ci">${esc(x.id)}</span> [${esc(x.status)}] ${esc(x.tarefa)}</div>`).join("") : '<div class="dim">nenhuma tarefa em andamento</div>')
+    + s.map(x => `<div class="dim">sessão ${esc(x.id)} · ${x.trabalhando ? '<span class="ok">trabalhando</span>' : "aguardando"} · ${esc(x.ferramenta || "-")}${x.agente ? " → " + esc(x.agente) : ""}</div>`).join("");
+
+  $("#sessoes").innerHTML = e.custo.sessoes.length ? `<table><tr><th>sessão</th><th>início</th><th class="n">tokens</th><th class="n">subag.</th></tr>` +
+    e.custo.sessoes.slice(0,12).map(x => `<tr><td>${esc(x.id)}</td><td>${hora(x.inicio)}</td><td class="n">${fmt(Object.values(x.tokens).reduce((a,b)=>a+b,0))}</td><td class="n">${fmt(x.subagentes)}</td></tr>`).join("") + "</table>"
+    : '<span class="dim">Nenhuma sessão registrada. Os hooks gravam a partir da próxima sessão do Claude Code.</span>';
+
+  $("#recentes").innerHTML = e.ao_vivo.recentes.map(x => `<div><span class="dim">${hora(x.t)}</span> ${esc(x.ev)} ${esc(x.skill || x.agente || x.tool || "")}</div>`).join("") || '<span class="dim">-</span>';
+  $("#medicoes").innerHTML = e.medicoes.length ? `<table><tr><th>data</th><th>etiqueta</th><th class="n">fixo</th><th class="n">/context</th></tr>` +
+    e.medicoes.map(r => `<tr>${r.map((c,i) => `<td${i>1?' class="n"':""}>${esc(c)}</td>`).join("")}</tr>`).join("") + "</table>"
+    : '<span class="dim">Use: python tools/equipar.py medir &lt;etiqueta&gt; [tokens]</span>';
+  $("#nota").textContent = e.ultima_sessao || "-";
+  desenharKanban(e.backlog.itens);
+}
+
+/* backlog */
+const COLUNAS = [["a-fazer","A FAZER"],["fazendo","FAZENDO"],["revisao","REVISÃO"],["feito","FEITO"]];
+function desenharFiltros(){
+  $("#filtros").innerHTML = ["stack","features","interface"].map(k => `<label><input type="checkbox" data-ep="${k}" ${filtroEpico.has(k)?"checked":""}> ${k}</label>`).join("")
+    + `<label><input type="checkbox" id="depois" ${mostrarDepois?"checked":""}> mostrar "depois"</label><span class="dim">· somente leitura: mude o status com tools/backlog.py</span>`;
+  $("#filtros").querySelectorAll("[data-ep]").forEach(c => c.onchange = () => { c.checked ? filtroEpico.add(c.dataset.ep) : filtroEpico.delete(c.dataset.ep); desenharKanban(ultimoEstado.backlog.itens); });
+  $("#depois").onchange = ev => { mostrarDepois = ev.target.checked; desenharKanban(ultimoEstado.backlog.itens); };
+}
+function desenharKanban(itens){
+  const vis = itens.filter(i => filtroEpico.has(i.epico) && (mostrarDepois || i.prio !== "depois"));
+  $("#kanban").innerHTML = COLUNAS.map(([k, nome]) => { const c = vis.filter(i => i.status === k);
+    return `<div class="box"><h2>${nome} (${c.length})</h2>` + c.map(i => `<div class="card ${esc(i.prio)}">
+      <div><span class="id">${esc(i.id)}</span> ${esc(i.tarefa)}</div>
+      <div class="tag">${esc(i.epico)} · fatia ${esc(i.fatia)} · ${esc(i.prio)} · esforço ${esc(i.esforco)}${i.depende && i.depende !== "-" ? " · depende " + esc(i.depende) : ""}${i.refs && i.refs !== "-" ? " · " + esc(i.refs) : ""}</div></div>`).join("") + "</div>"; }).join("");
+}
+
+/* biblioteca */
+let docsCarregados = false, grupos = [];
+async function carregarDocs(){ grupos = await (await fetch("/api/docs")).json(); docsCarregados = true; listar(""); }
+function listar(filtro){
+  const f = filtro.toLowerCase();
+  $("#arquivos").innerHTML = grupos.map(g => { const a = g.arquivos.filter(x => x.toLowerCase().includes(f));
+    return a.length ? `<h3>${esc(g.grupo)} (${a.length})</h3>` + a.map(x => `<button data-p="${esc(x)}" title="${esc(x)}">${esc(x.replace(/^(SOURCE|ARTEFATO|\.claude\/skills)\//,""))}</button>`).join("") : ""; }).join("");
+  $("#arquivos").querySelectorAll("button").forEach(b => b.onclick = () => abrirDoc(b));
+}
+$("#busca").oninput = e => listar(e.target.value);
+async function abrirDoc(b){
+  $("#arquivos").querySelectorAll(".sel").forEach(x => x.classList.remove("sel")); b.classList.add("sel");
+  const r = await fetch("/api/doc?p=" + encodeURIComponent(b.dataset.p)); const d = await r.json();
+  $("#doc").innerHTML = d.texto != null ? `<div class="dim">${esc(d.p)}</div>` + md(d.texto) : `<span class="er">${esc(d.erro)}</span>`;
+}
+
+/* markdown mínimo: títulos, listas, tabelas, código, citações, negrito, código e links */
+function inline(s){ return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>'); }
+function md(t){
+  const L = t.replace(/\r/g,"").split("\n"), out = []; let i = 0;
+  if (L[0] === "---") { const f = L.indexOf("---", 1); if (f > 0) { out.push(`<pre class="dim">${esc(L.slice(0,f+1).join("\n"))}</pre>`); i = f + 1; } }
+  while (i < L.length){
+    const l = L[i];
+    if (l.startsWith("```")) { const b = []; i++; while (i < L.length && !L[i].startsWith("```")) b.push(L[i++]); i++; out.push(`<pre><code>${esc(b.join("\n"))}</code></pre>`); continue; }
+    let h = l.match(/^(#{1,4})\s+(.*)/); if (h) { out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); i++; continue; }
+    if (l.startsWith("|")) { const rows = []; while (i < L.length && L[i].startsWith("|")) rows.push(L[i++]);
+      const cel = r => r.trim().replace(/^\||\|$/g,"").split("|").map(c => c.trim());
+      const corpo = rows.filter((r,k) => !(k === 1 && /^[\s|:-]+$/.test(r)));
+      out.push("<table>" + corpo.map((r,k) => "<tr>" + cel(r).map(c => k ? `<td>${inline(c)}</td>` : `<th>${inline(c)}</th>`).join("") + "</tr>").join("") + "</table>"); continue; }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)) { const it = []; const ord = /^\s*\d+\./.test(l);
+      while (i < L.length && /^\s*([-*]|\d+\.)\s+/.test(L[i])) it.push(L[i++].replace(/^\s*([-*]|\d+\.)\s+/,""));
+      out.push(`<${ord?"ol":"ul"}>` + it.map(x => `<li>${inline(x)}</li>`).join("") + `</${ord?"ol":"ul"}>`); continue; }
+    if (l.startsWith(">")) { const q = []; while (i < L.length && L[i].startsWith(">")) q.push(L[i++].replace(/^>\s?/,""));
+      out.push(`<blockquote>${q.map(inline).join("<br>")}</blockquote>`); continue; }
+    if (l.trim()) out.push(`<p>${inline(l)}</p>`);
+    i++;
+  }
+  return out.join("\n");
+}
+
+desenharFiltros();
+atualizar();
+/* endereço direto: /#produto ou /#biblioteca/SOURCE/00-produto/visao-e-escopo.md */
+(async () => { const [aba, ...resto] = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (!abas.some(b => b.dataset.aba === aba)) return;
+  abrir(aba);
+  if (aba === "biblioteca" && resto.length) { await carregarDocs();
+    const b = [...$("#arquivos").querySelectorAll("button")].find(x => x.dataset.p === resto.join("/")); if (b) abrirDoc(b); } })();
+setInterval(atualizar, 3000);
+</script>
+</body>
+</html>

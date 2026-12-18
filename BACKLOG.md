@@ -1,0 +1,12 @@
+# Backlog
+
+> Fonte das tarefas. Edite com `python tools/backlog.py`. Épicos: stack, features, interface. Entrega por fatias.
+
+| ID | Épico | Fatia | Prio | Esforço | Status | Depende | Refs | Tarefa |
+|---|---|---|---|---|---|---|---|---|
+| TSK-001 | stack | 1 | agora | M | a-fazer | - | RF-03 | Definir motor de hipóteses a partir do áudio e provar a captura sem filtro (ADR) |
+| TSK-002 | stack | 1 | critico | M | a-fazer | TSK-001 | RNF-01 DAD-01 DAD-02 | Login e isolamento por oficina |
+| TSK-003 | features | 1 | agora | M | a-fazer | TSK-001 | RF-01 RF-02 RN-02 DAD-04 DAD-05 | Captura guiada: contexto do veículo, categoria, suspeitas e áudio com validação |
+| TSK-004 | features | 1 | critico | M | a-fazer | TSK-003 | RNF-02 | Aviso, consentimento e exclusão do áudio (LGPD) |
+| TSK-005 | features | 1 | agora | G | a-fazer | TSK-003 | RF-03 RF-06 RN-01 RN-04 | Top 3 hipóteses por sistema com aviso de triagem e cobertura da família |
+| TSK-006 | features | 1 | agora | M | a-fazer | TSK-005 | RF-04 DAD-07 | Checklist de confirmação das hipóteses |

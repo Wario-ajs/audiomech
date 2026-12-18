@@ -1,0 +1,26 @@
+{
+  "name": "cockpit-setup",
+  "displayName": "Cockpit do setup",
+  "description": "Painel do projeto (tokens, fatias, backlog e documentos) dentro do VS Code, lendo o cockpit local do setup.",
+  "version": "1.0.0",
+  "publisher": "ai-po-setup",
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Visualization"],
+  "main": "./extension.js",
+  "activationEvents": ["workspaceContains:tools/cockpit.py"],
+  "contributes": {
+    "commands": [
+      { "command": "cockpitSetup.abrir", "title": "Cockpit: abrir painel" },
+      { "command": "cockpitSetup.parar", "title": "Cockpit: parar o servidor iniciado pelo VS Code" }
+    ],
+    "configuration": {
+      "title": "Cockpit do setup",
+      "properties": {
+        "cockpitSetup.porta": { "type": "number", "default": 8765, "description": "Porta do servidor local do cockpit." },
+        "cockpitSetup.python": { "type": "string", "default": "python", "description": "Comando do Python (python, py ou python3)." },
+        "cockpitSetup.intervaloSegundos": { "type": "number", "default": 10, "minimum": 3, "description": "Intervalo de atualização da barra de status." }
+      }
+    }
+  }
+}

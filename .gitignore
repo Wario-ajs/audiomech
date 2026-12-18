@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+ARTEFATO/_logs/eventos.jsonl
+__pycache__/
+node_modules/
+.startup-backup/

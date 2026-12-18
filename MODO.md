@@ -1,18 +1,29 @@
 ---
-modo: STARTUP              # STARTUP | PLANEJAMENTO | EXECUCAO
-nivel: A_DEFINIR           # definido no startup
-projeto: A_DEFINIR         # nome da pasta/repositório (NOMENCLATURA)
+modo: PLANEJAMENTO   # PLANEJAMENTO | EXECUCAO  ← SÓ HUMANOS ALTERAM
+nivel: MEDIO   # SIMPLES | MEDIO | COMPLEXO (NIVEIS.md)
+projeto: saas-audiomech   # nome da pasta/repositório (NOMENCLATURA.md)
 tipo: saas
+versao_do_source: 0.1
+ciclo: v0   # v0, v1... ← SÓ HUMANOS ALTERAM (PROCESSO.md)
+alterado_em: 2026-12-18   
+alterado_por: startup (diagnóstico aprovado)   
 ---
 
-# 🚦 MODO — template em STARTUP
+# 🚦 MODO DO PROJETO
 
-Este repositório é o **template** `ai-saas-template`. Ele ainda não é um projeto.
+> A linha `modo:` manda. Ausente ou inválida = aja como **EXECUCAO**. Checklists de congelamento e de volta ao planejamento: `PROCESSO.md` §5 (humanos).
 
-| Modo | Quem faz o quê |
-|---|---|
-| 🚀 **STARTUP** | O agente segue `STARTUP.md`: perguntas → pontuação → **diagnóstico aprovado por humano** → estrutura do nível |
-| 📝 **PLANEJAMENTO** | Começa automaticamente quando o startup é aplicado (a aprovação do diagnóstico é a autorização humana) |
-| ⚙️ **EXECUÇÃO** | Só um humano muda, depois de congelar o SOURCE |
+| Ação | 📝 PLANEJAMENTO | ⚙️ EXECUÇÃO |
+|---|---|---|
+| Editar `SOURCE/` | ✅ só o arquivo indicado pelo usuário, um por vez | ⛔ proibido (proposta em `ARTEFATO/_propostas-source/`) |
+| Entregas finais em `ARTEFATO/` | ⛔ só `_rascunhos/` e relatórios | ✅ |
+| Editar `MODO.md`, `AGENTS.md`, `CLAUDE.md`, `niveis.json`, `tools/` | ⛔ nunca | ⛔ nunca |
+| Registrar o que fez | `ARTEFATO/_logs/changelog-source.md` | `ARTEFATO/_logs/changelog-ia.md` |
 
-> Antes da aprovação do diagnóstico, o agente não cria, edita nem apaga nada.
+Só humanos mudam `modo:`, `ciclo:` e marcam `status: aprovado`. O review não é modo: o repositório fica em `EXECUCAO` enquanto uma pessoa valida.
+O projeto nasceu do *Startup building* (diagnóstico em `ARTEFATO/_logs/diagnostico-startup.md`; Ficha do Discovery, se houver, em `ARTEFATO/_logs/discovery/`).
+
+## Histórico de modo
+| Data | De → Para | Ciclo | Versão do SOURCE | Motivo | Responsável |
+|---|---|---|---|---|---|
+| AAAA-MM-DD | (início) → PLANEJAMENTO | v0 | 0.1 | Criação do projeto | <nome> |

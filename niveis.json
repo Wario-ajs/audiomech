@@ -1,0 +1,396 @@
+{
+  "tipo": "saas",
+  "repo": "ai-saas-template",
+  "versao_template": "5.8",
+  "niveis": {
+    "SIMPLES": {
+      "obrigatorios": [
+        "SOURCE/contexto-master.md",
+        "SOURCE/00-produto/visao-e-escopo.md",
+        "SOURCE/00-produto/requisitos.md",
+        "SOURCE/02-tecnico/stack.md",
+        "SOURCE/02-tecnico/arquitetura.md",
+        "SOURCE/02-tecnico/modelo-de-dados.md",
+        "SOURCE/02-tecnico/autenticacao-e-permissoes.md",
+        "SOURCE/03-agentes/guardrails.md",
+        "SOURCE/03-agentes/skills/escrever-codigo.md",
+        "SOURCE/03-agentes/skills/revisar-entrega.md",
+        "SOURCE/04-qualidade/definicao-de-pronto.md",
+        "SOURCE/03-agentes/skills/trabalhar-issue.md"
+      ],
+      "opcionais": []
+    },
+    "MEDIO": {
+      "obrigatorios": [
+        "SOURCE/contexto-master.md",
+        "SOURCE/00-produto/visao-e-escopo.md",
+        "SOURCE/00-produto/requisitos.md",
+        "SOURCE/02-tecnico/stack.md",
+        "SOURCE/02-tecnico/arquitetura.md",
+        "SOURCE/02-tecnico/modelo-de-dados.md",
+        "SOURCE/02-tecnico/autenticacao-e-permissoes.md",
+        "SOURCE/03-agentes/guardrails.md",
+        "SOURCE/03-agentes/skills/escrever-codigo.md",
+        "SOURCE/03-agentes/skills/revisar-entrega.md",
+        "SOURCE/04-qualidade/definicao-de-pronto.md",
+        "SOURCE/03-agentes/skills/trabalhar-issue.md",
+        "SOURCE/00-produto/personas-e-jornadas.md",
+        "SOURCE/00-produto/planos-e-precos.md",
+        "SOURCE/01-dominio/glossario.md",
+        "SOURCE/01-dominio/regras-de-negocio.md",
+        "SOURCE/02-tecnico/convencoes.md",
+        "SOURCE/02-tecnico/contratos-de-api.md",
+        "SOURCE/02-tecnico/multi-tenancy.md",
+        "SOURCE/02-tecnico/cobranca-e-assinaturas.md",
+        "SOURCE/03-agentes/skills/implementar-endpoint.md",
+        "SOURCE/03-agentes/skills/criar-migracao.md",
+        "SOURCE/04-qualidade/seguranca-e-lgpd.md",
+        "SOURCE/04-qualidade/estrategia-de-testes.md",
+        "SOURCE/04-qualidade/checklist-revisao.md",
+        "SOURCE/07-operacao/roadmap-e-releases.md",
+        "SOURCE/06-decisoes/ADR-000-modelo.md"
+      ],
+      "opcionais": [
+        "SOURCE/00-produto/metricas-de-produto.md",
+        "SOURCE/02-tecnico/infra-e-observabilidade.md",
+        "SOURCE/03-agentes/skills/escrever-documento.md"
+      ]
+    },
+    "COMPLEXO": {
+      "obrigatorios": [
+        "SOURCE/contexto-master.md",
+        "SOURCE/00-produto/visao-e-escopo.md",
+        "SOURCE/00-produto/requisitos.md",
+        "SOURCE/02-tecnico/stack.md",
+        "SOURCE/02-tecnico/arquitetura.md",
+        "SOURCE/02-tecnico/modelo-de-dados.md",
+        "SOURCE/02-tecnico/autenticacao-e-permissoes.md",
+        "SOURCE/03-agentes/guardrails.md",
+        "SOURCE/03-agentes/skills/escrever-codigo.md",
+        "SOURCE/03-agentes/skills/revisar-entrega.md",
+        "SOURCE/04-qualidade/definicao-de-pronto.md",
+        "SOURCE/03-agentes/skills/trabalhar-issue.md",
+        "SOURCE/00-produto/personas-e-jornadas.md",
+        "SOURCE/00-produto/planos-e-precos.md",
+        "SOURCE/01-dominio/glossario.md",
+        "SOURCE/01-dominio/regras-de-negocio.md",
+        "SOURCE/02-tecnico/convencoes.md",
+        "SOURCE/02-tecnico/contratos-de-api.md",
+        "SOURCE/02-tecnico/multi-tenancy.md",
+        "SOURCE/02-tecnico/cobranca-e-assinaturas.md",
+        "SOURCE/03-agentes/skills/implementar-endpoint.md",
+        "SOURCE/03-agentes/skills/criar-migracao.md",
+        "SOURCE/04-qualidade/seguranca-e-lgpd.md",
+        "SOURCE/04-qualidade/estrategia-de-testes.md",
+        "SOURCE/04-qualidade/checklist-revisao.md",
+        "SOURCE/07-operacao/roadmap-e-releases.md",
+        "SOURCE/06-decisoes/ADR-000-modelo.md",
+        "SOURCE/00-produto/metricas-de-produto.md",
+        "SOURCE/02-tecnico/infra-e-observabilidade.md",
+        "SOURCE/07-operacao/suporte-e-incidentes.md",
+        "SOURCE/01-dominio/fontes-de-verdade.md",
+        "SOURCE/05-referencias/templates/template-documento.md"
+      ],
+      "opcionais": [
+        "SOURCE/03-agentes/skills/escrever-documento.md",
+        "SOURCE/03-agentes/papeis-e-fluxo.md",
+        "SOURCE/05-referencias/exemplos-de-saida/exemplo-documento.md",
+        "SOURCE/05-referencias/schemas/exemplo-payload.md",
+        "SOURCE/05-referencias/templates/template-prompt.md",
+        "SOURCE/06-decisoes/ADR-001-exemplo.md"
+      ]
+    }
+  },
+  "limite_linhas_contexto_master": {
+    "SIMPLES": 40,
+    "MEDIO": 80,
+    "COMPLEXO": 120
+  },
+  "ignorar_placeholders": [
+    "SOURCE/05-referencias/templates",
+    "SOURCE/08-referencias/templates",
+    "SOURCE/06-decisoes/ADR-000",
+    "SOURCE/09-decisoes/ADR-000"
+  ],
+  "pontuacao": {
+    "perguntas": [
+      {
+        "tema": "Clientes e receita",
+        "opcoes": [
+          "Sem cobrança ainda (validação/beta grátis)",
+          "Assinatura paga, B2C ou poucos clientes B2B",
+          "Muitos pagantes ou B2B com contrato/SLA"
+        ]
+      },
+      {
+        "tema": "Contas e permissões",
+        "opcoes": [
+          "Um tipo de usuário, sem times",
+          "Contas com times e 2 a 3 papéis",
+          "Multi-empresa com papéis granulares, SSO ou auditoria"
+        ]
+      },
+      {
+        "tema": "Dados",
+        "opcoes": [
+          "Só e-mail e dados do próprio produto",
+          "Dados pessoais comuns (nome, telefone, endereço)",
+          "Dados sensíveis, financeiros ou fiscais"
+        ]
+      },
+      {
+        "tema": "Integrações",
+        "opcoes": [
+          "0 ou 1, de baixo risco",
+          "Gateway de pagamento ou 2 a 4 APIs",
+          "5 ou mais, ou críticas (fiscal/NF, ERP, banco)"
+        ]
+      },
+      {
+        "tema": "Escopo e equipe",
+        "opcoes": [
+          "1 a 2 módulos, 1 pessoa",
+          "3 a 5 módulos, 2 a 3 pessoas",
+          "6 ou mais módulos ou 4 ou mais pessoas"
+        ]
+      }
+    ],
+    "faixas": {
+      "SIMPLES": [
+        0,
+        3
+      ],
+      "MEDIO": [
+        4,
+        7
+      ],
+      "COMPLEXO": [
+        8,
+        10
+      ]
+    },
+    "tres_respostas_2": 3,
+    "pisos": [
+      {
+        "pergunta": 1,
+        "a_partir_de": 1,
+        "minimo": "MEDIO",
+        "motivo": "cobrança exige planos, assinaturas e isolamento entre clientes"
+      },
+      {
+        "pergunta": 3,
+        "a_partir_de": 2,
+        "minimo": "MEDIO",
+        "motivo": "dados sensíveis, financeiros ou fiscais (LGPD)"
+      },
+      {
+        "pergunta": 4,
+        "a_partir_de": 2,
+        "minimo": "MEDIO",
+        "motivo": "integração crítica"
+      }
+    ]
+  },
+  "prefixos": {
+    "saas": "produto SaaS"
+  },
+  "ids": {
+    "RF": {
+      "nome": "Requisito funcional",
+      "arquivos": [
+        "SOURCE/00-produto/requisitos.md"
+      ]
+    },
+    "RNF": {
+      "nome": "Requisito não funcional",
+      "arquivos": [
+        "SOURCE/00-produto/requisitos.md"
+      ]
+    },
+    "RN": {
+      "nome": "Regra de negócio",
+      "arquivos": [
+        "SOURCE/01-dominio/regras-de-negocio.md"
+      ]
+    },
+    "API": {
+      "nome": "Endpoint ou webhook",
+      "arquivos": [
+        "SOURCE/02-tecnico/contratos-de-api.md"
+      ]
+    },
+    "DAD": {
+      "nome": "Entidade de dados",
+      "arquivos": [
+        "SOURCE/02-tecnico/modelo-de-dados.md"
+      ]
+    },
+    "INF": {
+      "nome": "Item de infraestrutura e operação",
+      "arquivos": [
+        "SOURCE/02-tecnico/infra-e-observabilidade.md"
+      ]
+    }
+  },
+  "chave_exemplo": "SAS-123",
+  "ficha": {
+    "nome": "Ficha da Hipótese",
+    "origem": "Discovery SaaS (doc 20)",
+    "secao_pontuacao": "H",
+    "secao_decisao": "I",
+    "campo_decisao": "decisão",
+    "campos": [
+      {
+        "chave": "B1",
+        "rotulo": "Nome provisório",
+        "secao": "A",
+        "campo": "nome provisório",
+        "bloqueia": true
+      },
+      {
+        "chave": "NOME",
+        "rotulo": "Nome do repositório",
+        "secao": "A",
+        "campo": "repositório",
+        "bloqueia": true
+      },
+      {
+        "chave": "B2",
+        "rotulo": "Objetivo",
+        "secao": "A",
+        "campo": "objetivo",
+        "bloqueia": true
+      },
+      {
+        "chave": "B3",
+        "rotulo": "Quem usa e dor",
+        "secao": "B",
+        "campo": "persona",
+        "bloqueia": true
+      },
+      {
+        "chave": "B3b",
+        "rotulo": "Problema",
+        "secao": "B",
+        "campo": "problema",
+        "bloqueia": false
+      },
+      {
+        "chave": "B4",
+        "rotulo": "Prazo da primeira entrega",
+        "secao": "A",
+        "campo": "prazo",
+        "bloqueia": false
+      },
+      {
+        "chave": "D1",
+        "rotulo": "Stack",
+        "secao": "G",
+        "campo": "stack",
+        "bloqueia": false
+      },
+      {
+        "chave": "D2",
+        "rotulo": "Cobrança",
+        "secao": "F",
+        "campo": "provedor de cobrança",
+        "bloqueia": false
+      },
+      {
+        "chave": "D3",
+        "rotulo": "Login",
+        "secao": "G",
+        "campo": "login",
+        "bloqueia": false
+      },
+      {
+        "chave": "R2-fora",
+        "rotulo": "Fora do escopo",
+        "secao": "D",
+        "campo": "fora do escopo",
+        "bloqueia": false
+      },
+      {
+        "chave": "R2-regras",
+        "rotulo": "Regras inegociáveis",
+        "secao": "D",
+        "campo": "regras inegociáveis",
+        "bloqueia": false
+      },
+      {
+        "chave": "R2-metrica",
+        "rotulo": "Métrica de sucesso",
+        "secao": "F",
+        "campo": "métrica",
+        "bloqueia": false
+      },
+      {
+        "chave": "R2-aprova",
+        "rotulo": "Quem aprova as entregas",
+        "secao": "I",
+        "campo": "quem aprova",
+        "bloqueia": false
+      },
+      {
+        "chave": "R2-planos",
+        "rotulo": "Planos e preços",
+        "secao": "F",
+        "campo": "planos",
+        "bloqueia": false
+      },
+      {
+        "chave": "R2-papeis",
+        "rotulo": "Papéis de usuário",
+        "secao": "G",
+        "campo": "papéis",
+        "bloqueia": false
+      },
+      {
+        "chave": "R2-dados",
+        "rotulo": "Dados pessoais",
+        "secao": "G",
+        "campo": "dados pessoais",
+        "bloqueia": false
+      }
+    ],
+    "source": [
+      [
+        "A, B",
+        "`contexto-master.md` (produto, clientes), `00-produto/visao-e-escopo.md`"
+      ],
+      [
+        "B (personas, jornada)",
+        "`00-produto/personas-e-jornadas.md`"
+      ],
+      [
+        "C (mercado)",
+        "`00-produto/visao-e-escopo.md` (contexto e diferencial)"
+      ],
+      [
+        "D (features, MVP, fora, regras)",
+        "`00-produto/visao-e-escopo.md`, `contexto-master.md` §3"
+      ],
+      [
+        "E (requisitos candidatos)",
+        "`00-produto/requisitos.md` (cada `F-Rnn` vira `RF-nn`/`RNF-nn` novo, citando a origem)"
+      ],
+      [
+        "F (planos, cobrança, métrica)",
+        "`00-produto/planos-e-precos.md`, `02-tecnico/cobranca-e-assinaturas.md`, `00-produto/metricas-de-produto.md`"
+      ],
+      [
+        "G (stack, login, papéis, dados, integrações)",
+        "`02-tecnico/stack.md`, `autenticacao-e-permissoes.md`, `04-qualidade/seguranca-e-lgpd.md`, `02-tecnico/arquitetura.md`"
+      ],
+      [
+        "H (riscos, premissas)",
+        "`07-operacao/roadmap-e-releases.md` (riscos) e pendências"
+      ],
+      [
+        "I (decisão, condições)",
+        "`ARTEFATO/_logs/pendencias-startup.md` (condições do Go)"
+      ]
+    ]
+  },
+  "gate_por_ciclo": {}
+}
