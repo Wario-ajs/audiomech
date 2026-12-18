@@ -12,7 +12,9 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={NAV_THEME}>
       <StatusBar style="light" />
-      <Stack />
+      <Stack>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      </Stack>
       <PortalHost />
     </ThemeProvider>
   );

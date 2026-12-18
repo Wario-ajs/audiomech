@@ -1,4 +1,4 @@
-// Vitrine interna dos componentes base (TSK-010). A TSK-011 troca esta tela pelas abas.
+// Vitrine interna dos componentes base (rota /vitrine).
 import { Carro, IconeSistema } from '@/components/iso';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';

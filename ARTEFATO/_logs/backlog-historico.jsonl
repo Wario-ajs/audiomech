@@ -16,3 +16,6 @@
 {"t": "2026-12-18T18:29:44", "id": "TSK-010", "de": "a-fazer", "para": "fazendo", "fatia": "1", "epico": "interface", "prio": "agora", "esforco": "M"}
 {"t": "2026-12-18T18:35:54", "id": "TSK-010", "de": "fazendo", "para": "revisao", "fatia": "1", "epico": "interface", "prio": "agora", "esforco": "M"}
 {"t": "2026-12-18T18:46:20", "id": "TSK-010", "de": "revisao", "para": "feito", "fatia": "1", "epico": "interface", "prio": "agora", "esforco": "M"}
+{"t": "2026-12-18T18:46:24", "id": "TSK-011", "de": "a-fazer", "para": "fazendo", "fatia": "1", "epico": "interface", "prio": "agora", "esforco": "M"}
+{"t": "2026-12-18T18:49:44", "id": "TSK-011", "de": "fazendo", "para": "revisao", "fatia": "1", "epico": "interface", "prio": "agora", "esforco": "M"}
+{"t": "2026-12-18T18:56:37", "id": "TSK-011", "de": "revisao", "para": "feito", "fatia": "1", "epico": "interface", "prio": "agora", "esforco": "M"}
