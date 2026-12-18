@@ -1,5 +1,5 @@
 ---
-modo: PLANEJAMENTO   # PLANEJAMENTO | EXECUCAO  ← SÓ HUMANOS ALTERAM
+modo: EXECUCAO   # PLANEJAMENTO | EXECUCAO  ← SÓ HUMANOS ALTERAM
 nivel: MEDIO   # SIMPLES | MEDIO | COMPLEXO (NIVEIS.md)
 projeto: saas-audiomech   # nome da pasta/repositório (NOMENCLATURA.md)
 tipo: saas
