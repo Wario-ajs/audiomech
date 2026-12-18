@@ -23,7 +23,7 @@ ultima_revisao: 2026-12-18
 |---|---|---|---|
 | 1. Veículo | Informa marca, modelo, ano, motorização, categoria do ruído e suspeitas | Valida o contexto mínimo | |
 | 2. Captura | Grava áudio guiado (ex.: 10s em marcha lenta, depois até 2.500 RPM) | Valida a qualidade | Risco: regravações |
-| 3. Laudo | Lê as hipóteses | Ranqueia com probabilidades estimadas | **Aha:** ranking relevante para o mecânico |
+| 3. Laudo | Lê as hipóteses | Ranqueia com ordem e justificativa, sem percentual | **Aha:** ranking relevante para o mecânico |
 | 4. Confirmação | Executa o checklist | Mostra o playbook | |
 | 5. Ação | Consulta o pacote técnico | OEM/equivalentes, torques, referências | |
 

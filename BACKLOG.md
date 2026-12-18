@@ -10,3 +10,6 @@
 | TSK-004 | features | 1 | critico | M | a-fazer | TSK-003 | RNF-02 | Aviso, consentimento e exclusão do áudio (LGPD) |
 | TSK-005 | features | 1 | agora | G | a-fazer | TSK-003 | RF-03 RF-06 RN-01 RN-04 | Top 3 hipóteses por sistema com aviso de triagem e cobertura da família |
 | TSK-006 | features | 1 | agora | M | a-fazer | TSK-005 | RF-04 DAD-07 | Checklist de confirmação das hipóteses |
+| TSK-007 | stack | 1 | agora | G | a-fazer | - | RF-06 RNF-04 RN-04 | Montar a base curada da 1ª família de motor (hipóteses, fontes e lacunas) |
+| TSK-008 | stack | 1 | agora | M | a-fazer | TSK-007 | RF-02 RF-03 | Testar o motor de hipóteses com 20-30 áudios reais e escolher provedor |
+| TSK-009 | features | 1 | agora | P | a-fazer | TSK-006 | RF-09 | Registrar o resultado da confirmação em bancada |

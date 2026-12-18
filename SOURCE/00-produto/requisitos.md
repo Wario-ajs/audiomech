@@ -14,14 +14,15 @@ ultima_revisao: 2026-12-18
 ## Requisitos funcionais
 | ID | Requisito | Prioridade | Critério de aceite |
 |---|---|---|---|
-| RF-01 | Exigir marca, modelo, ano, motorização, categoria do ruído e campo de suspeitas antes da triagem | Alta | Sem o contexto mínimo, o envio é bloqueado e os campos são destacados (origem: F-R01) |
+| RF-01 | Exigir marca, modelo, ano, motorização, categoria do ruído e campo de suspeitas antes da triagem | Alta | Sem o contexto mínimo, o envio é bloqueado e os campos são destacados. Categorias: motor, freio, correias, câmbio, escapamento, suspensão, rodas, não tenho certeza. Na fatia 1 só motor e correias são analisados; as demais aparecem como "sem cobertura" (origem: F-R01) |
 | RF-02 | Validar qualidade e duração do áudio antes do laudo | Alta | Áudio fora do padrão gera alerta e regravação guiada (origem: F-R02) |
-| RF-03 | Organizar o diagnóstico por sistema e exibir hipóteses ranqueadas | Alta | Ranking com aviso explícito de triagem/confirmação em bancada (origem: F-R03) |
+| RF-03 | Organizar o diagnóstico por sistema e exibir hipóteses ranqueadas | Alta | Ranking com aviso explícito de triagem/confirmação em bancada; mostra ordem e justificativa, sem percentual de probabilidade (origem: F-R03) |
 | RF-04 | Gerar checklist de confirmação por sistema e hipóteses | Alta | Rotinas passo a passo vinculadas às hipóteses do topo (origem: F-R04) |
 | RF-05 | Exibir pacote técnico por hipótese (peças, OEM/equivalentes, torques, diagramas) | Alta | Campos com origem ou lacuna, sem dado inventado (origem: F-R05) |
-| RF-06 | Sinalizar a cobertura limitada à família de motor curada | Alta | Veículo fora da família vê a limitação e precisão reduzida/a confirmar (origem: F-R06) |
+| RF-06 | Sinalizar a cobertura limitada à família de motor curada | Alta | Veículo fora da família vê o aviso de falta de cobertura, a análise é bloqueada e a triagem não é descontada da franquia (origem: F-R06) |
 | RF-07 | Ler ou anexar DTCs via OBD2 Bluetooth e cruzar com as hipóteses (fatia 2) | Alta | Laudo destaca correlações e divergências (origem: F-R07) |
 | RF-08 | Montar proposta por urgência (crítico, moderado, leve, preventivo) | Alta | Itens agrupados, com crítico visualmente distinto de preventivo (origem: F-R08) |
+| RF-09 | Registrar o resultado da confirmação em bancada (fatia 1) | Alta | Cada hipótese pode ser marcada como confirmada ou descartada, e a causa real pode ser informada quando não estiver entre elas; o registro fica ligado à triagem |
 
 ## Requisitos não funcionais
 | ID | Requisito | Critério |
