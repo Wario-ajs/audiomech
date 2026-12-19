@@ -49,6 +49,12 @@ td.n{text-align:right;white-space:nowrap}
 .doc code{color:var(--ci)}
 .doc blockquote{border-left:2px solid var(--ln);margin:6px 0;padding:0 10px;color:var(--dim)}
 input[type=search]{background:var(--cx);border:1px solid var(--ln);color:var(--tx);font:inherit;padding:3px 6px;width:100%;margin-bottom:6px}
+.switch{display:flex;align-items:center;gap:8px;margin-top:6px}
+.switch button{font:inherit;cursor:pointer;border:1px solid var(--ln);background:var(--cx);color:var(--dim);padding:2px 10px}
+.switch button[aria-pressed=true]{background:var(--ok);color:var(--sobre);border-color:var(--ok)}
+.switch button:disabled{cursor:not-allowed;opacity:.5}
+.switch button:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+.prox{font-size:15px}.prox code{color:var(--ci)}
 .pisca{animation:p 1s steps(2) infinite}@keyframes p{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.pisca{animation:none}}
 @media (max-width:760px){header{grid-template-columns:1fr}.bib{grid-template-columns:1fr}.kanban{grid-template-columns:repeat(4,85vw)}}
@@ -63,7 +69,14 @@ input[type=search]{background:var(--cx);border:1px solid var(--ln);color:var(--t
     <div id="proj" class="dim">carregando…</div>
     <div class="vivo" id="vivo"></div>
   </div>
-  <div class="dim" id="relogio"></div>
+  <div>
+    <div class="dim" id="relogio"></div>
+    <div class="switch" role="group" aria-label="Modo do projeto">
+      <button type="button" data-modo="planejamento" aria-pressed="false">PLANEJAMENTO</button>
+      <button type="button" data-modo="execucao" aria-pressed="false">EXECUÇÃO</button>
+    </div>
+    <div class="dim" id="modo-msg" role="status"></div>
+  </div>
 </header>
 
 <nav role="tablist">
@@ -76,6 +89,8 @@ input[type=search]{background:var(--cx);border:1px solid var(--ln);color:var(--t
 <main>
   <section id="painel" role="tabpanel">
     <div class="grade">
+      <div class="box"><h2>Próximo passo</h2><div id="prox" class="prox"></div></div>
+      <div class="box"><h2>Uso do plano Claude</h2><div id="uso"></div></div>
       <div class="box"><h2>Tokens gastos</h2><div id="tok"></div></div>
       <div class="box"><h2>Progresso por fatia</h2><div id="fatias"></div></div>
       <div class="box"><h2>Por épico</h2><div id="epicos"></div></div>
@@ -195,6 +210,18 @@ setInterval(atualizarProduto, 10000);
 
 /* painel */
 let ultimoEstado = null, filtroEpico = new Set(["stack","features","interface"]), mostrarDepois = false;
+document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", async () => {
+  const destino = b.dataset.modo;
+  if (!confirm(`Trocar o modo do projeto para ${destino.toUpperCase()}? A troca fica registrada no MODO.md.`)) return;
+  const motivo = prompt("Motivo (opcional):", "") || "troca pelo cockpit";
+  try {
+    const r = await fetch("/api/modo", {method: "POST", headers: {"Content-Type": "application/json", "X-Cockpit": "1"},
+      body: JSON.stringify({destino, motivo})});
+    const d = await r.json();
+    $("#modo-msg").textContent = d.msg || d.erro || "";
+  } catch(e){ $("#modo-msg").textContent = "falha ao trocar o modo"; }
+  atualizar();
+}));
 async function atualizar(){
   try { const r = await fetch("/api/estado"); ultimoEstado = await r.json(); desenhar(ultimoEstado); }
   catch(e){ $("#proj").innerHTML = '<span class="er">cockpit sem conexão com o servidor</span>'; }
@@ -210,6 +237,23 @@ function desenhar(e){
   const m = e.modo;
   $("#proj").innerHTML = `<span class="ok">${esc(m.projeto)}</span> · modo <b class="am">${esc(m.modo)}</b> · nível ${esc(m.nivel)} · ciclo ${esc(m.ciclo)}`;
   $("#relogio").textContent = hora(e.agora);
+  const modoAtual = String(m.modo || "").toUpperCase();
+  document.querySelectorAll(".switch button").forEach(b => {
+    b.setAttribute("aria-pressed", modoAtual === b.dataset.modo.toUpperCase());
+    b.disabled = modoAtual === "STARTUP" || modoAtual === b.dataset.modo.toUpperCase();
+  });
+  const j = e.jornada || {}, px = j.proximo;
+  $("#prox").innerHTML = px ? `<div>▶ <b class="am">${esc(px.titulo)}</b></div><div>comando: <code>${esc(px.comando)}</code></div>
+    <div class="dim">${esc(px.porque)}</div>${px.nova_sessao ? '<div class="ci">🔄 abra uma sessão nova para este passo</div>' : ""}
+    <div class="dim">fatia atual: ${esc(j.fatia)}</div>` : `<span class="dim">${esc(j.erro || "-")}</span>`;
+  const u = e.uso || {};
+  const linhaUso = (rot, x) => x ? `<div>${rot} <span class="barra">${barra(x.pct, 100, 16)}</span>${x.reinicia ? ` <span class="dim">reinicia ${hora(x.reinicia)}</span>` : ""}</div>` : `<div class="dim">${rot} sem dado</div>`;
+  $("#uso").innerHTML = !u.disponivel
+    ? '<span class="dim">Sem dados ainda. A barra de status do Claude Code grava os limites depois da 1ª resposta de uma sessão (planos Pro, Max e Ultra).</span>'
+    : linhaUso("5 horas", u.five_hour) + linhaUso("semana ", u.seven_day) +
+      (u.projeto ? `<div style="margin-top:6px">este projeto: <b class="am">${u.projeto.pct_semana.toFixed(1)}%</b> do limite semanal ·
+        <b class="am">${u.projeto.parte_do_gasto}%</b> de tudo o que você gastou na semana</div><div class="dim">estimativa pelas sessões deste projeto</div>` : "") +
+      `<div class="dim">atualizado ${hora(u.atualizado)}</div>`;
   const s = e.ao_vivo.sessoes;
   const sub = s.reduce((a,x) => a + x.subagentes, 0);
   const skills = [...new Set(s.flatMap(x => x.skills))];

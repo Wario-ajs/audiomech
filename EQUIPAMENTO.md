@@ -21,6 +21,10 @@
 | `tools/vscode-cockpit/` · `tools/extensao.py` | extensão do VS Code | Painel do cockpit numa aba e resumo na barra de status; instale com `python tools/extensao.py instalar` |
 | `tools/produto.py` · aba PRODUTO | CLI | Hipótese, prontidão para lançamento, burnup, tempo de ciclo, previsão, escopo e custo por entrega |
 | Hooks de eventos | hook | `tools/eventos.py` grava skills, subagentes e ferramentas em `ARTEFATO/_logs/eventos.jsonl` |
+| `/po` · `/ux` · `/ui` · `/dev` · `/stack` | agentes (skills) | P.O., Designer de UX, Designer de UI, Engenheiro e definição de stack |
+| `revisor-plano` · `qa` | subagentes | Gate do planejamento (1x por fatia) e QA no fim da fatia |
+| `tools/jornada.py` · `/proximo` | CLI | Progressão guiada: o próximo passo do projeto, sem gastar tokens |
+| `tools/modo.py` | CLI | Troca PLANEJAMENTO ↔ EXECUÇÃO com registro (P.O. com seu sim, ou botão do cockpit) |
 | `tools/equipar.py` | CLI | Instala itens de `catalogo/` e mede o orçamento (padrão 3%, extras 2%; subagentes até 20% da fatia) |
 | Hook **SessionStart** | hook | `tools/contexto.py resumo` no início de cada sessão |
 | Hook **PreToolUse** | hook | `tools/contexto.py guarda`: bloqueia edição proibida pelo modo |

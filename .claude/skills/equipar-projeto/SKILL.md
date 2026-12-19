@@ -22,4 +22,5 @@ O template já vem com o equipamento **padrão** e um catálogo **generalista** 
 7. Nunca edite `MODO.md`, `AGENTS.md`, `CLAUDE.md`, `niveis.json` nem `tools/`.
 
 O catálogo local está em `catalogo/` (instale com `python tools/equipar.py adicionar <nome>`). Use Superpowers e ECC como referência para recomendar skills e agentes além dele.
+**Fases:** `/equipar projeto` (gestão e organização do escopo), `/equipar stack` (bibliotecas, skills, extensões e ambiente da stack do ADR, incluindo as skills de código do Engenheiro) e `/equipar planejamento` (interface e testes da fatia, compatíveis com a stack). Ao terminar, marque a fase com `python tools/jornada.py marcar <equip-projeto|equip-stack|equip-N>`.
 Projeto com tela: no máximo UMA skill de direção e UMA de polimento (EQUIPAMENTO.md §2); Playwright MCP só nas fatias com tela.

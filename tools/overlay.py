@@ -55,10 +55,12 @@ def resumo():
 
 
 def abrir_cockpit():
-    if not cockpit.no_ar(8765):
-        subprocess.Popen([sys.executable, os.path.join(cockpit.RAIZ, "tools", "cockpit.py")],
+    porta = cockpit.porta_do_projeto()
+    if not cockpit.no_ar(porta):
+        porta = cockpit.escolher_porta()
+        subprocess.Popen([sys.executable, os.path.join(cockpit.RAIZ, "tools", "cockpit.py"), "--porta", str(porta)],
                          cwd=cockpit.RAIZ, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    webbrowser.open("http://127.0.0.1:8765/")
+    webbrowser.open(f"http://127.0.0.1:{porta}/")
 
 
 def janela(canto, opacidade):

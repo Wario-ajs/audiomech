@@ -11,7 +11,13 @@ let item = null;
 let timer = null;
 
 const cfg = () => vscode.workspace.getConfiguration("cockpitSetup");
-const porta = () => cfg().get("porta", 8765);
+// Porta: a fixada nas configurações; senão a que o cockpit.py salvou para ESTE projeto (.cockpit.json); senão 8765.
+const portaFixa = () => { const i = cfg().inspect("porta") || {}; return i.workspaceFolderValue ?? i.workspaceValue ?? i.globalValue; };
+function porta() {
+  if (portaFixa()) return portaFixa();
+  const raiz = raizDoProjeto();
+  try { return JSON.parse(fs.readFileSync(path.join(raiz, ".cockpit.json"), "utf8")).porta || 8765; } catch { return 8765; }
+}
 
 function raizDoProjeto() {
   for (const pasta of vscode.workspace.workspaceFolders || []) {
@@ -34,14 +40,19 @@ function pedir(caminho) {
 }
 
 async function noAr() {
-  try { return (await pedir("/api/ping")).cockpit === true; } catch { return false; }
+  // só conta se o servidor na porta é deste projeto (outro projeto mostraria dados errados)
+  try {
+    const d = await pedir("/api/ping");
+    const raiz = raizDoProjeto();
+    return d.cockpit === true && (!raiz || !d.caminho || path.resolve(d.caminho).toLowerCase() === fs.realpathSync(raiz).toLowerCase());
+  } catch { return false; }
 }
 
 async function garantirServidor() {
   if (await noAr()) return true;
   const raiz = raizDoProjeto();
   if (!raiz) { vscode.window.showWarningMessage("Cockpit: nenhuma pasta aberta tem tools/cockpit.py."); return false; }
-  servidor = spawn(cfg().get("python", "python"), [path.join(raiz, "tools", "cockpit.py"), "--porta", String(porta())],
+  servidor = spawn(cfg().get("python", "python"), [path.join(raiz, "tools", "cockpit.py"), ...(portaFixa() ? ["--porta", String(portaFixa())] : [])],
     { cwd: raiz, windowsHide: true, stdio: "ignore" });
   servidor.on("error", (e) => vscode.window.showErrorMessage(`Cockpit: não consegui iniciar o Python (${e.message}). Ajuste "cockpitSetup.python".`));
   servidor.on("exit", () => { servidor = null; });

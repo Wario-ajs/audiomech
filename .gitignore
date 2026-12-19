@@ -5,3 +5,5 @@ ARTEFATO/_logs/eventos.jsonl
 __pycache__/
 node_modules/
 .startup-backup/
+ARTEFATO/_logs/uso-plano.json
+.cockpit.json

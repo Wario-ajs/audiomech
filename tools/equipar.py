@@ -40,7 +40,7 @@ def escolher(c, sem_banco=False, sem_tela=False, api=False):
         skills.append("api")
     if not sem_tela:
         skills += ["interface", "design-system", "componentes", "acessibilidade", "desempenho-web", "testes-interface"]
-    agentes = ["revisor"]
+    agentes = ["revisor", "revisor-plano", "qa"]
     if dados == 2 or contas == 2 or receita >= 1:
         agentes.append("revisor-seguranca")
     return skills, agentes

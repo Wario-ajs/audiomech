@@ -21,6 +21,14 @@
             "command": "python \"$CLAUDE_PROJECT_DIR/tools/eventos.py\""
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/jornada.py\" proximo"
+          }
+        ]
       }
     ],
     "PreToolUse": [

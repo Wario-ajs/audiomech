@@ -4,7 +4,7 @@
   python tools/cockpit.py              # sobe em http://127.0.0.1:8765
   python tools/cockpit.py --abrir      # sobe e abre o navegador
   python tools/cockpit.py --checar     # diz se já está no ar
-  python tools/cockpit.py --porta 9000
+  python tools/cockpit.py --porta 9000  # sem --porta: 8765, ou a próxima livre se outro projeto já usa
   python tools/cockpit.py --tema gemini  # cores: auto, claude, gemini, chatgpt, copilot, cursor, terminal
 
 O cockpit não chama o modelo e não gasta tokens. Fontes: BACKLOG.md, MODO.md, ARTEFATO/_logs/
@@ -51,17 +51,30 @@ PALETAS = {
                  "ok": "#7CFC7C", "am": "#ffbf47", "ci": "#6fd3ff", "er": "#ff6b6b", "sobre": "#0b0e0b"},
 }
 CONFIG = os.path.join(RAIZ, ".cockpit.json")
+PORTA_BASE = 8765
+
+
+def config():
+    try:
+        with open(CONFIG, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def salvar_config(**kw):
+    d = config()
+    d.update(kw)
+    with open(CONFIG, "w", encoding="utf-8") as f:
+        json.dump(d, f)
 
 
 def tema():
     """Ordem: escolha salva (--tema) > variável do agente que abriu o cockpit > hooks do Claude Code > terminal."""
-    try:
-        with open(CONFIG, encoding="utf-8") as f:
-            salvo = json.load(f).get("tema", "auto")
-        if salvo in PALETAS:
-            return salvo
-    except (OSError, ValueError):
-        pass
+    salvo = config().get("tema", "auto")
+    if salvo in PALETAS:
+        return salvo
     if os.environ.get("CLAUDECODE") or os.environ.get("CLAUDE_CODE_ENTRYPOINT"):
         return "claude"
     if os.environ.get("GEMINI_CLI"):
@@ -259,13 +272,46 @@ def ultima_sessao():
     return blocos[-1].strip() if blocos else ""
 
 
+def uso_plano():
+    """Limites do plano gravados pela barra de status (tools/statusline.py)."""
+    try:
+        with open(p("ARTEFATO", "_logs", "uso-plano.json"), encoding="utf-8") as f:
+            u = json.load(f)
+    except (OSError, ValueError):
+        return {"disponivel": False}
+    agora = datetime.datetime.now().timestamp()
+    out = {"disponivel": True, "atualizado": u.get("atualizado")}
+    for k in ("five_hour", "seven_day"):
+        j = u.get(k) or {}
+        r = j.get("resets_at")
+        if isinstance(r, (int, float)) and r < agora:
+            continue  # janela já reiniciou; o valor está velho
+        if "pct" in j:
+            out[k] = {"pct": j["pct"], "reinicia": datetime.datetime.fromtimestamp(r).isoformat(timespec="minutes") if isinstance(r, (int, float)) else None}
+    proj = u.get("projeto_semana") or {}
+    if "seven_day" in out and isinstance(proj.get("pct"), (int, float)):
+        sem = out["seven_day"]["pct"]
+        out["projeto"] = {"pct_semana": proj["pct"], "parte_do_gasto": round(100 * proj["pct"] / sem, 1) if sem else 0}
+    return out
+
+
+def jornada():
+    try:
+        import jornada as jr
+        d = jr.ler_json()
+        return {"fatia": d.get("fatia", 1), "proximo": jr.calcular()}
+    except Exception as e:
+        return {"erro": str(e)}
+
+
 def estado():
     evs = eventos()
     bl = backlog()
     t = tema()
     return {"agora": datetime.datetime.now().isoformat(timespec="seconds"), "modo": estado_modo(), "tema": t, "paleta": PALETAS[t],
             "ao_vivo": ao_vivo(evs), "tarefas": [i for i in bl["itens"] if i.get("status") in ("fazendo", "revisao")],
-            "backlog": bl, "custo": custos(evs), "medicoes": medicoes(), "ultima_sessao": ultima_sessao()}
+            "backlog": bl, "custo": custos(evs), "medicoes": medicoes(), "ultima_sessao": ultima_sessao(),
+            "uso": uso_plano(), "jornada": jornada()}
 
 
 def docs():
@@ -313,7 +359,7 @@ class Pedido(BaseHTTPRequestHandler):
                 with open(p("cockpit", "index.html"), "rb") as f:
                     return self.responder(f.read(), "text/html; charset=utf-8")
             if url.path == "/api/ping":
-                return self.responder({"cockpit": True, "raiz": os.path.basename(RAIZ)})
+                return self.responder({"cockpit": True, "raiz": os.path.basename(RAIZ), "caminho": os.path.realpath(RAIZ)})
             if url.path == "/api/estado":
                 return self.responder(estado())
             if url.path == "/api/produto":
@@ -329,34 +375,91 @@ class Pedido(BaseHTTPRequestHandler):
             return self.responder({"erro": str(e)}, status=500)
 
 
-def no_ar(porta):
+    def do_POST(self):
+        host = (self.headers.get("Host") or "").split(":")[0]
+        origem = self.headers.get("Origin")
+        # só a própria página: host local, mesma origem e cabeçalho próprio (bloqueia formulário de outro site)
+        if host not in ("127.0.0.1", "localhost") or self.headers.get("X-Cockpit") != "1" or \
+                (origem and urllib.parse.urlparse(origem).hostname not in ("127.0.0.1", "localhost")):
+            return self.responder({"erro": "só acesso local"}, status=403)
+        try:
+            corpo = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length") or 0), 4096)) or b"{}")
+            if urllib.parse.urlparse(self.path).path == "/api/modo":
+                import modo
+                destino = str(corpo.get("destino", "")).lower()
+                if destino not in modo.VALIDOS:
+                    return self.responder({"erro": "destino inválido"}, status=400)
+                msg = modo.trocar(destino, "cockpit (clique humano)", str(corpo.get("motivo") or "troca pelo cockpit")[:120].replace("|", "/"))
+                return self.responder({"ok": True, "msg": msg, "modo": estado_modo()})
+            return self.responder({"erro": "não encontrado"}, status=404)
+        except SystemExit as e:
+            return self.responder({"erro": str(e)}, status=409)
+        except Exception as e:
+            return self.responder({"erro": str(e)}, status=500)
+
+
+def quem_esta(porta):
+    """None = porta livre; True = este projeto; False = outro projeto (ou outro programa)."""
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        try:
+            s.bind(("127.0.0.1", porta))
+            return None  # ninguém escutando
+        except OSError:
+            pass
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{porta}/api/ping", timeout=1) as r:
-            return json.load(r).get("cockpit") is True
+            d = json.load(r)
+        return d.get("cockpit") is True and d.get("caminho") == os.path.realpath(RAIZ)
     except Exception:
         return False
 
 
+def no_ar(porta=None):
+    return quem_esta(porta or porta_do_projeto()) is True
+
+
+def porta_do_projeto():
+    """Porta salva deste projeto; cada projeto tem a sua, para nunca mostrar dados de outro."""
+    return int(config().get("porta") or PORTA_BASE)
+
+
+def escolher_porta():
+    salva = porta_do_projeto()
+    for porta in [salva] + [x for x in range(PORTA_BASE, PORTA_BASE + 30) if x != salva]:
+        if quem_esta(porta) in (None, True):
+            return porta
+    raise SystemExit("ERRO: nenhuma porta livre entre 8765 e 8794.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--porta", type=int, default=8765)
+    ap.add_argument("--porta", type=int)
     ap.add_argument("--abrir", action="store_true")
     ap.add_argument("--checar", action="store_true")
     ap.add_argument("--tema", choices=["auto", *PALETAS], help="cores do agente; fica salvo em .cockpit.json")
     a = ap.parse_args()
     if a.tema:
-        with open(CONFIG, "w", encoding="utf-8") as f:
-            json.dump({"tema": a.tema}, f)
+        salvar_config(tema=a.tema)
         print(f"Tema salvo: {a.tema} (em uso: {tema()})")
-    url = f"http://127.0.0.1:{a.porta}/"
-    if no_ar(a.porta):
-        print(f"Cockpit já está no ar: {url}")
-        return 0
     if a.checar:
+        porta = a.porta or porta_do_projeto()
+        if no_ar(porta):
+            print(f"Cockpit já está no ar: http://127.0.0.1:{porta}/")
+            return 0
         print("Cockpit fora do ar. Rode: python tools/cockpit.py")
         return 1
-    srv = ThreadingHTTPServer(("127.0.0.1", a.porta), Pedido)
-    print(f"Cockpit no ar: {url}  (Ctrl+C para parar)", flush=True)
+    porta = a.porta or escolher_porta()
+    url = f"http://127.0.0.1:{porta}/"
+    situacao = quem_esta(porta)
+    if situacao is True:
+        print(f"Cockpit já está no ar: {url}")
+        return 0
+    if situacao is False:
+        raise SystemExit(f"ERRO: a porta {porta} está ocupada por outro projeto ou programa. Rode sem --porta.")
+    salvar_config(porta=porta)
+    srv = ThreadingHTTPServer(("127.0.0.1", porta), Pedido)
+    print(f"Cockpit no ar: {url}  · projeto {os.path.basename(RAIZ)}  (Ctrl+C para parar)", flush=True)
     if a.abrir:
         threading.Timer(0.5, webbrowser.open, [url]).start()
     try:

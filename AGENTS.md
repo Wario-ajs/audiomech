@@ -27,5 +27,11 @@ Projeto **SaaS** com **SOURCE / ARTEFATO** e dois modos (**PLANEJAMENTO** e **EX
 - As tarefas vivem em `BACKLOG.md` (use `python tools/backlog.py`; skill `priorizar-backlog`). Entrega por fatias; épicos stack, features e interface. Linear e Trello são opcionais.
 - Tarefa do backlog vale como issue: Refs e título vêm dele. Código sempre com a skill `ponytail`; commit e push com `versionar`, depois da revisão aprovada.
 
+## Agentes e progressão guiada
+- Papéis (skills em `.claude/skills/`, comandos em `.claude/commands/`): **P.O.** `/po` (planejamento, triagem de novidade, troca de modo com sim/não), **UX** `/ux`, **UI** `/ui`, **Engenheiro** `/dev <TSK>`; subagentes **revisor-plano** (`/revisar-plano`, 1x por fatia antes de executar), **qa** (`/qa`, 1x no fim da fatia) e **revisor** (diff da fatia).
+- Novidade durante a EXECUÇÃO (mudança, funcionalidade nova, spike): pare e chame a skill `po` antes de continuar.
+- **Toda resposta termina com o próximo passo:** rode `python tools/jornada.py proximo` e cole o bloco, mesmo que a pessoa siga outro caminho. Ao concluir uma etapa, marque-a (`python tools/jornada.py marcar <etapa>`).
+- O modo só muda por `python tools/modo.py` depois de um **sim** explícito da pessoa (ou pelo botão do cockpit).
+
 ## Sempre
-- Nunca edite `MODO.md`, `AGENTS.md`, `CLAUDE.md`, `niveis.json` nem `tools/`. Só humanos aprovam.
+- Nunca edite à mão `MODO.md` (só via `tools/modo.py` com aprovação), `AGENTS.md`, `CLAUDE.md`, `niveis.json` nem `tools/`. Só humanos aprovam.
