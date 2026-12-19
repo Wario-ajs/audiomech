@@ -30,7 +30,7 @@ Gerar relatórios de triagem a partir de áudio guiado do motor, ranqueando hip�
 
 ## ✅ Dentro do escopo
 - F-01 a F-07 (essenciais): captura guiada com suspeitas e categoria do ruído; catálogo por sistema e hipóteses ranqueadas; checklist; pacote técnico; base curada de 1 família de motor; OBD2 Bluetooth; proposta por urgência.
-- Fatias: (1) veículo + áudio → Top 3 e checklist; (2) OBD2 + pacote técnico; (3) proposta por urgência e compartilhamento.
+- Fatias: (1) veículo + áudio → Top 3, checklist e proposta por urgência com aprovação; (2) OBD2 + pacote técnico; (3) exportação e compartilhamento da proposta.
 - Desejáveis: central de compras/afiliação (F-08), PDF/link do laudo (F-09), triagem expressa B2C (F-10).
 
 ## ⛔ Fora do escopo (importante: evita que o agente "ajude demais")

@@ -21,7 +21,7 @@ Uma entrega só está **pronta para revisão humana** quando:
 - [ ] Registrada em `ARTEFATO/_logs/changelog-ia.md`
 - [ ] Resultado de triagem traz aviso de confirmação e nenhum dado técnico sem origem
 
-**Métrica do produto:** ≥ 15 oficinas pagantes, retenção ≥ 75% em 60 dias, ≥ 30% de laudos com aprovação adicional. **Quem aprova:** decisor do projeto (a nomear).
+**Métrica do produto:** ≥ 15 oficinas pagantes, retenção ≥ 75% em 60 dias, ≥ 30% de laudos com aprovação adicional. **Quem aprova:** somente o responsável pelo projeto (usuário). A oficina piloto dá retorno, sem travar a entrega.
 
 ## Estados de um artefato
 | Status | Significado | Quem muda |

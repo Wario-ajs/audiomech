@@ -17,7 +17,7 @@ ultima_revisao: 2026-12-18
 | e-mail, credenciais e papel | login | a confirmar | a confirmar | a confirmar |
 | contato do cliente (quando informado) | ordem de serviço/proposta | a confirmar | a confirmar | a confirmar |
 | placa, VIN/chassi, metadados do veículo | triagem | a confirmar | a confirmar | a confirmar |
-| áudio (risco de voz incidental; sem biometria vocal) | triagem | a confirmar (aviso/consentimento antes do envio) | a confirmar | a confirmar |
+| áudio (risco de voz incidental; sem biometria vocal) | triagem, incluindo análise por provedor de IA | consentimento, com aviso e aceite antes de gravar (validar com advogado antes de clientes reais) | 90 dias após a gravação, ou exclusão antes a pedido; o laudo permanece | a confirmar |
 | DTCs, checklists, propostas | triagem e orçamento | a confirmar | a confirmar | a confirmar |
 
 ## Direitos do titular
@@ -34,3 +34,4 @@ Exportar dados: <como> · Excluir conta e dados: <como e prazo> · Canal do enca
 | Serviço | Dado compartilhado | País |
 |---|---|---|
 | Supabase | contas, clientes, veículos, áudios e propostas | a confirmar (região do projeto) |
+| Provedor de IA (a escolher na TSK-008) | áudio do motor e contexto do veículo, sem dados do cliente | a confirmar |

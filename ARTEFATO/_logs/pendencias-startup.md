@@ -6,10 +6,10 @@
 |---|---|---|---|
 | F1 | Prazo da primeira entrega (§A vazio) | mapa Ficha → SOURCE | a decidir |
 | F2 | Prazo e valor final da métrica de sucesso | visao-e-escopo.md | não |
-| F3 | Quem aprova as entregas | definicao-de-pronto.md | sim |
+| F3 | ~~Quem aprova as entregas~~ resolvido: só o responsável pelo projeto | definicao-de-pronto.md | não |
 | F4 | Como as hipóteses são geradas a partir do áudio (modelo/provedor) | stack.md, arquitetura.md | sim |
-| F5 | Primeira família de motor e fontes licenciadas (antes de piloto real) | requisitos.md | sim |
-| F6 | LGPD: base legal, retenção e texto de consentimento (antes de piloto real) | seguranca-e-lgpd.md | sim |
+| F5 | Família definida (Fiat Fire 1.0, piloto Uno Vivace 2012); faltam as fontes licenciadas e conferir a variante do motor | requisitos.md | sim |
+| F6 | LGPD: áudio com consentimento e 90 dias (definido); faltam revisão jurídica do texto e base legal/retenção dos demais dados | seguranca-e-lgpd.md | sim, antes de clientes reais |
 | F7 | ~~Escolher stack~~ resolvido: Expo + FastAPI + Supabase (ADR-001) | stack.md | não |
 | F8 | Limites e recursos por plano (OBD2/proposta no Box Essencial) | planos-e-precos.md | não |
 | F9 | Conferir preços de concorrentes e taxas do Asaas | cobranca-e-assinaturas.md | não |

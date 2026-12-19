@@ -17,7 +17,7 @@ ultima_revisao: 2026-12-18
 ## Agora / Próximo / Depois
 | Agora | Próximo | Depois |
 |---|---|---|
-| Fatia 1: veículo + áudio → Top 3 e checklist | Fatia 2: OBD2 + pacote técnico; Fatia 3: proposta por urgência | B2C, hardware, afiliação |
+| Fatia 1: veículo + áudio → Top 3, checklist e proposta por urgência com aprovação | Fatia 2: OBD2 + pacote técnico; Fatia 3: exportação e compartilhamento da proposta | B2C, hardware, afiliação |
 
 ### Riscos (ordem de criticidade)
 1. Falsos positivos do áudio: teste manual (Wizard of Oz) com 20–30 áudios reais, validação de qualidade, Top 3 com aviso e checklist obrigatório.

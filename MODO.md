@@ -1,12 +1,12 @@
 ---
-modo: EXECUCAO   # PLANEJAMENTO | EXECUCAO  ← só com aprovação humana (tools/modo.py ou cockpit)
+modo: EXECUCAO  # PLANEJAMENTO | EXECUCAO  ← só com aprovação humana (tools/modo.py ou cockpit)
 nivel: MEDIO   # SIMPLES | MEDIO | COMPLEXO (NIVEIS.md)
 projeto: saas-audiomech   # nome da pasta/repositório (NOMENCLATURA.md)
 tipo: saas
 versao_do_source: 0.1
 ciclo: v0   # v0, v1... ← SÓ HUMANOS ALTERAM (PROCESSO.md)
-alterado_em: 2026-12-18   
-alterado_por: startup (diagnóstico aprovado)   
+alterado_em: 2026-12-19
+alterado_por: thoragameshub-source
 ---
 
 # 🚦 MODO DO PROJETO
@@ -27,3 +27,5 @@ O projeto nasceu do *Startup building* (diagnóstico em `ARTEFATO/_logs/diagnost
 | Data | De → Para | Ciclo | Versão do SOURCE | Motivo | Responsável |
 |---|---|---|---|---|---|
 | AAAA-MM-DD | (início) → PLANEJAMENTO | v0 | 0.1 | Criação do projeto | <nome> |
+| 2026-12-19 | EXECUCAO → PLANEJAMENTO | v0 | 0.1 | Atualização do setup | cockpit (clique humano) |
+| 2026-12-19 | PLANEJAMENTO → EXECUCAO | v0 | 0.1 | planejamento da fatia 1 revisado; gate-1 aprovado | thoragameshub-source |

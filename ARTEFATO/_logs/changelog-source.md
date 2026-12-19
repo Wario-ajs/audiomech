@@ -33,3 +33,6 @@ Registre aqui **toda edição do SOURCE feita pela IA** durante o planejamento. 
 | 2026-12-18 | `SOURCE/00-produto/personas-e-jornadas.md` | jornada alinhada ao RF-03 (sem probabilidades) | pedido do usuário | Usuário (decisão) |
 | 2026-12-18 | `SOURCE/00-produto/requisitos.md`, `personas-e-jornadas.md` | fluxo de interface aprovado: RF-10 a RF-15, navegação e jornada | pedido do usuário | Usuário (aprovação) |
 | 2026-12-18 | `SOURCE/00-produto/requisitos.md`, `02-tecnico/stack.md`, `02-tecnico/convencoes.md` | protótipo visual aprovado: cor e prévia do veículo, bibliotecas de interface, identidade visual | pedido do usuário | Usuário (aprovação) |
+| 2026-12-19 | `SOURCE/00-produto/requisitos.md`, `04-qualidade/definicao-de-pronto.md`, `04-qualidade/seguranca-e-lgpd.md`, `02-tecnico/autenticacao-e-permissoes.md` | aprovador, 1ª família de motor (Fiat Fire 1.0), retenção do áudio (90 dias), sessão e recuperação de conta | /po planejamento | Usuário (decisão) |
+| 2026-12-19 | `SOURCE/` requisitos, autenticação, LGPD, visão, roadmap | ressalvas do revisor: áudio provisório (10-30 s, WAV/M4A), cobertura só Uno, autocadastro, consentimento, proposta por urgência na fatia 1 | /po ressalvas | Usuário (decisão) |
+| 2026-12-19 | `SOURCE/00-produto/requisitos.md` | RF-13: passo OBD2 opcional e simulado na fatia 1 | /revisar-plano | Usuário (decisão) |

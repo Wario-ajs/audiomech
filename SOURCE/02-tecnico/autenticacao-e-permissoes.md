@@ -14,8 +14,9 @@ ultima_revisao: 2026-12-18
 ## Autenticação
 - Provedor: Supabase Auth
 - Métodos: e-mail e senha no MVP (a Ficha §E cita link mágico como alternativa); login de instância com SSO na fase B2C
-- Sessão e MFA: a confirmar
-- Recuperação de conta: a confirmar
+- Sessão: mantida no aparelho até a pessoa sair; sem MFA no MVP
+- Recuperação de conta: link enviado ao e-mail
+- Entrada (fatia 1): autocadastro; quem se cadastra cria a oficina e vira `admin`. Convites ficam para depois
 
 ## Papéis
 | Papel | Descrição |
@@ -25,6 +26,6 @@ ultima_revisao: 2026-12-18
 | `consultor` | Consultor/Orçamentista |
 
 ## Matriz de permissões
-a confirmar (sem matriz complexa no dia 1).
+Fatia 1: todo usuário da própria oficina pode tudo; ninguém acessa dados de outra oficina. Matriz por papel fica para quando houver convites.
 
 > A checagem de permissão acontece **no servidor**; esconder botão na tela não é permissão.
