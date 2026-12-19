@@ -1,11 +1,11 @@
 import { EmConstrucao } from '@/components/em-construcao';
 import { Stack } from 'expo-router';
 
-export default function NovaTriagem() {
+export default function Rotina() {
   return (
     <>
       <Stack.Screen options={{ title: 'Nova triagem' }} />
-      <EmConstrucao texto="Cliente, veículo e rotina de diagnóstico chegam nas TSK-012 e TSK-013." />
+      <EmConstrucao texto="3 · A escolha da rotina de diagnóstico e os testes chegam na TSK-013." />
     </>
   );
 }

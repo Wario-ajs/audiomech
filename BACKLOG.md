@@ -15,7 +15,8 @@
 | TSK-009 | features | 1 | agora | P | a-fazer | TSK-006 | RF-09 | Registrar o resultado da confirmação em bancada |
 | TSK-010 | interface | 1 | agora | M | feito | - | RF-13 | Protótipo visual aprovado e design system (tokens e componentes base) |
 | TSK-011 | interface | 1 | agora | M | feito | TSK-010 | RF-13 | Navegação por abas, início e lista de triagens |
-| TSK-012 | features | 1 | agora | M | a-fazer | TSK-002 | RF-10 RF-11 | Cadastro de clientes e veículos com histórico |
+| TSK-012 | features | 1 | agora | M | feito | TSK-002 | RF-10 RF-11 | Cadastro de clientes e veículos com histórico |
 | TSK-013 | features | 1 | agora | M | a-fazer | TSK-012 | RF-12 RF-13 | Rotinas e testes guiados com progresso |
 | TSK-014 | features | 1 | agora | M | a-fazer | TSK-006 | RF-08 RF-14 | Diagnóstico final e aprovação por item |
 | TSK-015 | features | 1 | agora | M | a-fazer | TSK-014 | RF-15 | Manutenção, checklist de validação e arquivamento |
+| TSK-016 | interface | 1 | agora | M | a-fazer | TSK-015 | - | Polimento do design ao fechar a fatia 1 |

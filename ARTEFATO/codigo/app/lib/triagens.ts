@@ -1,6 +1,6 @@
 // Modelo e regras de listagem das triagens. Puro, sem React.
 // atalho: dados fictícios em memória, trocar pela API quando existir (TSK-002).
-import type { Carroceria, CorCarro, Sistema } from './iso.ts';
+import type { Sistema } from './iso.ts';
 
 export const ETAPAS = {
   testes: 'Testes',
@@ -16,11 +16,7 @@ export const ETAPAS_ABERTAS = ['testes', 'bancada', 'final', 'aguardando', 'manu
 
 export type Triagem = {
   id: string;
-  veiculo: string;
-  cliente: string;
-  placa: string;
-  tipo: Carroceria;
-  cor: CorCarro;
+  veiculoId: string;
   sistema: Sistema;
   etapa: Etapa;
   passos: { feitos: number; total: number };
@@ -56,8 +52,8 @@ export function queixas(lista: Triagem[]): { sistema: Sistema; total: number }[]
 }
 
 export const EXEMPLOS: Triagem[] = [
-  { id: '1', veiculo: 'Hatch Exemplo 2018', cliente: 'Maria Exemplo', placa: 'AAA0A00', tipo: 'hatch', cor: 'Vermelho', sistema: 'correias', etapa: 'testes', passos: { feitos: 2, total: 5 } },
-  { id: '2', veiculo: 'Sedã Exemplo 2020', cliente: 'Frota Exemplo Ltda', placa: 'BBB1B11', tipo: 'sedã', cor: 'Prata', sistema: 'motor', etapa: 'bancada', passos: { feitos: 5, total: 5 } },
-  { id: '3', veiculo: 'Picape Exemplo 2021', cliente: 'Frota Exemplo Ltda', placa: 'CCC2C22', tipo: 'picape', cor: 'Azul', sistema: 'correias', etapa: 'aguardando', passos: { feitos: 5, total: 5 } },
-  { id: '4', veiculo: 'SUV Exemplo 2019', cliente: 'Maria Exemplo', placa: 'DDD3D33', tipo: 'suv', cor: 'Branco', sistema: 'motor', etapa: 'arquivada', passos: { feitos: 9, total: 9 } },
+  { id: '1', veiculoId: '1', sistema: 'correias', etapa: 'testes', passos: { feitos: 2, total: 5 } },
+  { id: '2', veiculoId: '2', sistema: 'motor', etapa: 'bancada', passos: { feitos: 5, total: 5 } },
+  { id: '3', veiculoId: '3', sistema: 'correias', etapa: 'aguardando', passos: { feitos: 5, total: 5 } },
+  { id: '4', veiculoId: '4', sistema: 'motor', etapa: 'arquivada', passos: { feitos: 9, total: 9 } },
 ];
