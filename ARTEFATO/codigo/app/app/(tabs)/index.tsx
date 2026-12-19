@@ -26,6 +26,13 @@ export default function Inicio() {
         </Button>
       </Card>
 
+      {/* Atalho só em desenvolvimento, para a prova de captura (TSK-001). */}
+      {__DEV__ ? (
+        <Button variant="outline" onPress={() => router.push('/captura-teste')}>
+          <Text>Teste de captura (interno)</Text>
+        </Button>
+      ) : null}
+
       <View className="flex-row gap-3">
         {[
           [abertas.length, 'em aberto'],

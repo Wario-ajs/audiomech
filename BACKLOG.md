@@ -4,7 +4,7 @@
 
 | ID | Épico | Fatia | Prio | Esforço | Status | Depende | Refs | Tarefa |
 |---|---|---|---|---|---|---|---|---|
-| TSK-001 | stack | 1 | agora | M | a-fazer | - | RF-03 | Definir motor de hipóteses a partir do áudio e provar a captura sem filtro (ADR) |
+| TSK-001 | stack | 1 | agora | M | feito | - | RF-03 | Definir motor de hipóteses a partir do áudio e provar a captura sem filtro (ADR) |
 | TSK-002 | stack | 1 | critico | M | a-fazer | TSK-001 TSK-017 | RNF-01 DAD-01 DAD-02 | Login (autocadastro, sessão persistente, recuperação por link) e isolamento por oficina |
 | TSK-003 | features | 1 | agora | M | a-fazer | TSK-001 TSK-002 TSK-018 | RF-01 RF-02 RN-02 DAD-04 DAD-05 | Captura guiada: contexto do veículo, categoria, suspeitas e áudio com validação |
 | TSK-004 | features | 1 | critico | M | a-fazer | TSK-003 | RNF-02 | Aviso, consentimento e exclusão do áudio (LGPD) |

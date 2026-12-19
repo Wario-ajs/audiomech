@@ -27,3 +27,6 @@
 {"t": "2026-12-19T13:27:07", "id": "TSK-018", "de": null, "para": "a-fazer", "fatia": "1", "epico": "stack", "prio": "critico", "esforco": "M"}
 {"t": "2026-12-19T13:27:07", "id": "TSK-019", "de": null, "para": "a-fazer", "fatia": "1", "epico": "features", "prio": "agora", "esforco": "P"}
 {"t": "2026-12-19T13:27:07", "id": "TSK-020", "de": null, "para": "a-fazer", "fatia": "1", "epico": "stack", "prio": "agora", "esforco": "M"}
+{"t": "2026-12-19T13:35:12", "id": "TSK-001", "de": "a-fazer", "para": "fazendo", "fatia": "1", "epico": "stack", "prio": "agora", "esforco": "M"}
+{"t": "2026-12-19T16:17:17", "id": "TSK-001", "de": "fazendo", "para": "revisao", "fatia": "1", "epico": "stack", "prio": "agora", "esforco": "M"}
+{"t": "2026-12-19T16:19:05", "id": "TSK-001", "de": "revisao", "para": "feito", "fatia": "1", "epico": "stack", "prio": "agora", "esforco": "M"}

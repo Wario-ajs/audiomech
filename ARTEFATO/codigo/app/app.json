@@ -34,7 +34,12 @@
           "backgroundColor": "#0a0d10"
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-audio",
+        { "microphonePermission": "O AudioMech usa o microfone para gravar o som do motor." }
+      ],
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true
